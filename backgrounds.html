@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desktop Wallpapers &amp; Webcam Backgrounds (6 Designs Each — 1920×1080) | AlarmLock NZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red: #D91E2A;
+      --red-dark: #A6141E;
+      --dark: #0F172A;
+      --slate: #1E293B;
+      --gray: #475569;
+      --border: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F1F5F9;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    .toolbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .toolbar-title h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .toolbar-title p {
+      font-size: 0.84rem;
+      color: #CBD5E1;
+      margin-top: 3px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-red {
+      background: var(--red);
+      color: #FFFFFF;
+    }
+
+    .btn-red:hover { background: var(--red-dark); }
+
+    .btn-white {
+      background: #FFFFFF;
+      color: var(--dark);
+      border-color: #CBD5E1;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #CBD5E1;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      margin-top: 3px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-pill input {
+      accent-color: var(--red);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bg-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .preview-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      overflow: hidden;
+    }
+
+    .preview-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Optional Speaker Safe-Zone Overlay for Webcam Previews */
+    .speaker-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .show-speaker .speaker-overlay {
+      display: flex;
+    }
+
+    .speaker-silhouette {
+      width: 44%;
+      height: 78%;
+      background: rgba(15, 23, 42, 0.45);
+      border: 2px dashed rgba(255, 255, 255, 0.85);
+      border-bottom: none;
+      border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Optional Desktop Icons Safe-Zone Overlay */
+    .icons-overlay {
+      position: absolute;
+      top: 4%;
+      left: 1.5%;
+      width: 10.5%;
+      bottom: 8%;
+      border: 2px dashed rgba(217, 30, 42, 0.75);
+      background: rgba(217, 30, 42, 0.12);
+      border-radius: 8px;
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .show-icons .icons-overlay {
+      display: flex;
+    }
+
+    .bg-card-body {
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bg-meta h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .bg-meta p {
+      font-size: 0.8rem;
+      color: var(--gray);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-title">
+        <h1>AlarmLock — Desktop Computer Wallpapers &amp; Webcam Virtual Backgrounds</h1>
+        <p>6 Desktop Designs + 6 Webcam Designs &bull; Full HD 1920 &times; 1080 (16:9) &bull; Scannable QR to <strong>https://www.alarmlock.co.nz</strong></p>
+      </div>
+      <div class="toolbar-actions">
+        <a href="print-a4-max.html" class="btn btn-white">Max-A4 Print Sheet</a>
+        <a href="flyers-card.html" class="btn btn-white">6 Card Flyers</a>
+        <a href="index.html" class="btn btn-white">Website Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: DESKTOP COMPUTER BACKGROUNDS -->
+    <div class="section-header">
+      <div>
+        <h2>1. Desktop Computer Backgrounds (6 Designs — 1920 &times; 1080)</h2>
+        <p>Designed with clean left-edge margin for desktop shortcut icons and bold right-side branding &amp; QR code.</p>
+      </div>
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleDesktopIcons" />
+        Preview Desktop Icon Safe-Zone
+      </label>
+    </div>
+
+    <section id="desktopGrid" class="grid-2"></section>
+
+    <!-- SECTION 2: WEBCAM VIRTUAL BACKGROUNDS -->
+    <div class="section-header">
+      <div>
+        <h2>2. Webcam Virtual Backgrounds (6 Designs — 1920 &times; 1080)</h2>
+        <p>Engineered for Zoom, Microsoft Teams &amp; Google Meet — logo, phone numbers &amp; QR code sit cleanly over your shoulders.</p>
+      </div>
+      <label class="toggle-pill">
+        <input type="checkbox" id="toggleSpeakerZone" checked />
+        Preview Speaker Silhouette Zone
+      </label>
+    </div>
+
+    <section id="webcamGrid" class="grid-2 show-speaker"></section>
+  </main>
+
+  <script>
+    const DESKTOP_BGS = [
+      {
+        title: "Desktop 1 — Classic Red & White Split Executive",
+        desc: "Bright studio-white workspace with crimson right wing, 25+ years badge & QR card.",
+        img: "images/desktop-bg-1.png",
+        dl: "AlarmLock_Desktop_Wallpaper_1_Classic_Split.png"
+      },
+      {
+        title: "Desktop 2 — Dark Slate Smart & Digital Lock Command",
+        desc: "Executive dark-mode wallpaper highlighting Yale 3109, PIN, RFID & Smart App locks.",
+        img: "images/desktop-bg-2.png",
+        dl: "AlarmLock_Desktop_Wallpaper_2_Smart_Locks.png"
+      },
+      {
+        title: "Desktop 3 — Crimson & Carbon 5-Pillar Architectural Grid",
+        desc: "Dark carbon & diagonal crimson design featuring Locks, Keys, Alarms, Remotes & CCTVs.",
+        img: "images/desktop-bg-3.png",
+        dl: "AlarmLock_Desktop_Wallpaper_3_Five_Pillars.png"
+      },
+      {
+        title: "Desktop 4 — Bright Minimalist Studio White",
+        desc: "Clean daytime office wallpaper with subtle security blueprint rings & bottom-right QR dock.",
+        img: "images/desktop-bg-4.png",
+        dl: "AlarmLock_Desktop_Wallpaper_4_Minimalist_White.png"
+      },
+      {
+        title: "Desktop 5 — Mobile Locksmith & Automotive Dispatch",
+        desc: "Tactical 4-tile showcase covering lockouts, transponder car keys & gate automation.",
+        img: "images/desktop-bg-5.png",
+        dl: "AlarmLock_Desktop_Wallpaper_5_Mobile_Dispatch.png"
+      },
+      {
+        title: "Desktop 6 — Red Banner & Steel Vault Executive",
+        desc: "Full-width crimson header, brushed silver studio canvas & East Tamaki workshop card.",
+        img: "images/desktop-bg-6.png",
+        dl: "AlarmLock_Desktop_Wallpaper_6_Steel_Vault.png"
+      }
+    ];
+
+    const WEBCAM_BGS = [
+      {
+        title: "Webcam 1 — Clean Architectural Office Studio (Light)",
+        desc: "Soft daylight office panels with top-left AlarmLock badge & top-right QR card.",
+        img: "images/webcam-bg-1.png",
+        dl: "AlarmLock_Webcam_BG_1_Light_Office.png"
+      },
+      {
+        title: "Webcam 2 — Executive Dark Slate Studio",
+        desc: "Deep navy-slate studio wall with crimson side accents & crisp corner branding.",
+        img: "images/webcam-bg-2.png",
+        dl: "AlarmLock_Webcam_BG_2_Dark_Slate.png"
+      },
+      {
+        title: "Webcam 3 — Bold Crimson Branded Backdrop",
+        desc: "Signature AlarmLock crimson studio backdrop with subtle diagonal architectural lines.",
+        img: "images/webcam-bg-3.png",
+        dl: "AlarmLock_Webcam_BG_3_Bold_Crimson.png"
+      },
+      {
+        title: "Webcam 4 — Modern Two-Tone Showroom Wall",
+        desc: "Light pearl upper wall with crimson divider & dark slate lower wainscoting.",
+        img: "images/webcam-bg-4.png",
+        dl: "AlarmLock_Webcam_BG_4_Two_Tone_Showroom.png"
+      },
+      {
+        title: "Webcam 5 — Dark Graphite Broadcast Bug Style",
+        desc: "Compact broadcast corner badges over a subtle architectural grid backdrop.",
+        img: "images/webcam-bg-5.png",
+        dl: "AlarmLock_Webcam_BG_5_Graphite_Broadcast.png"
+      },
+      {
+        title: "Webcam 6 — Frosted Glass & Steel Corporate Wall",
+        desc: "Cool silver architectural mullions framed by crimson edge stripes & clear corner cards.",
+        img: "images/webcam-bg-6.png",
+        dl: "AlarmLock_Webcam_BG_6_Frosted_Glass.png"
+      }
+    ];
+
+    function renderGrid(list, containerId, overlayHtml) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = list.map(item => `
+        <article class="bg-card">
+          <div class="preview-box">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            ${overlayHtml}
+          </div>
+          <div class="bg-card-body">
+            <div class="bg-meta">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <a href="${item.img}" download="${item.dl}" class="btn btn-red">Download 1920&times;1080 PNG</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    renderGrid(DESKTOP_BGS, "desktopGrid", `<div class="icons-overlay">Desktop Icons Zone</div>`);
+    renderGrid(WEBCAM_BGS, "webcamGrid", `<div class="speaker-overlay"><div class="speaker-silhouette">Speaker Camera Zone</div></div>`);
+
+    document.getElementById("toggleDesktopIcons").addEventListener("change", (e) => {
+      document.getElementById("desktopGrid").classList.toggle("show-icons", e.target.checked);
+    });
+
+    document.getElementById("toggleSpeakerZone").addEventListener("change", (e) => {
+      document.getElementById("webcamGrid").classList.toggle("show-speaker", e.target.checked);
+    });
+  </script>
+</body>
+</html>
