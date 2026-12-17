@@ -153,15 +153,15 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
-    id: "swl-dsc-neo-kit",
-    name: "SWL — DSC PowerSeries Neo HS2016 Alarm Kit",
-    category: "swl",
-    categoryLabel: "SWL — DSC Alarms & Provision CCTV",
-    image: "images/swl-hardware.svg",
+    id: "dsc-neo-hs2016-kit",
+    name: "DSC PowerSeries Neo HS2016 Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarms & Keypads",
+    image: "images/dsc-neo.svg",
     price: 549.00,
     installPrice: 380.00,
-    badge: "SWL / DSC",
-    shortDesc: "Commercial & residential DSC PowerSeries Neo HS2016 hybrid alarm kit supplied through SWL with keypad, PIR sensors, and sirens.",
+    badge: "Popular Alarm",
+    shortDesc: "Commercial & residential DSC PowerSeries Neo HS2016 hybrid alarm kit with keypad, PIR sensors, and sirens.",
     specs: [
       "Expandable 6 to 16 hardwired/wireless zones (PowerG ready)",
       "Includes LCD keypad, dual PIR motion detectors & reed switch",
@@ -170,15 +170,15 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
-    id: "swl-provision-cctv",
-    name: "SWL — Provision-ISR 4K CCTV Camera Kit",
-    category: "swl",
-    categoryLabel: "SWL — DSC Alarms & Provision CCTV",
-    image: "images/swl-hardware.svg",
+    id: "provision-isr-4k-cctv",
+    name: "Provision-ISR 4K CCTV Camera Kit",
+    category: "cctv",
+    categoryLabel: "CCTV & Surveillance",
+    image: "images/provision-cctv.svg",
     price: 899.00,
     installPrice: 450.00,
-    badge: "SWL / Provision",
-    shortDesc: "High-definition Provision-ISR IP CCTV surveillance package sourced from SWL with NVR recorder, 4x dome/turret cameras, and mobile app viewing.",
+    badge: "4K Surveillance",
+    shortDesc: "High-definition Provision-ISR IP CCTV surveillance package with NVR recorder, 4x dome/turret cameras, and mobile app viewing.",
     specs: [
       "4x 4K / 8MP weatherproof IR night-vision cameras (IP67)",
       "4-channel PoE NVR with 2TB surveillance-grade HDD",
@@ -187,15 +187,15 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
-    id: "tss-paradox-alarm-kit",
-    name: "TSS — Paradox Spectra SP / MG Alarm Kit",
-    category: "tss",
-    categoryLabel: "TSS — Paradox Alarms",
-    image: "images/tss-hardware.svg",
+    id: "paradox-spectra-alarm-kit",
+    name: "Paradox Spectra SP / MG Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarms & Keypads",
+    image: "images/paradox-alarm.svg",
     price: 529.00,
     installPrice: 380.00,
-    badge: "TSS / Paradox",
-    shortDesc: "Reliable Paradox Spectra SP / Magellan hybrid intruder alarm system supplied through TSS with keypad, motion sensors, and siren.",
+    badge: "Hybrid Alarm",
+    shortDesc: "Reliable Paradox Spectra SP / Magellan hybrid intruder alarm system with keypad, motion sensors, and siren.",
     specs: [
       "Paradox SP6000 / MG5050 control panel with StayD security mode",
       "Includes K32LCD+ or K10V keypad & pet-immune PIR sensors",
@@ -204,20 +204,88 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
-    id: "tss-paradox-tm70",
-    name: "TSS — Paradox TM70 Touch Keypad & Expansion",
-    category: "tss",
-    categoryLabel: "TSS — Paradox Alarms",
-    image: "images/tss-hardware.svg",
+    id: "paradox-tm70-keypad",
+    name: "Paradox TM70 Touch Keypad & Expansion",
+    category: "alarms",
+    categoryLabel: "Alarms & Keypads",
+    image: "images/paradox-tm70.svg",
     price: 289.00,
     installPrice: 140.00,
-    badge: "TSS / Paradox",
-    shortDesc: "Sleek 7-inch Paradox TM70 color touchscreen keypad supplied via TSS for easy arming, zone status monitoring, and floorplan views.",
+    badge: "Touchscreen",
+    shortDesc: "Sleek 7-inch Paradox TM70 color touchscreen keypad for easy arming, zone status monitoring, and floorplan views.",
     specs: [
       "7-inch bright capacitive color touchscreen display",
       "Compatible with Paradox Spectra SP, Magellan MG & EVO panels",
       "Quick Stay, Sleep, and Away arming with zone bypass menu",
       "Professional onsite upgrade & programming available"
+    ]
+  },
+  {
+    id: "lockwood-001touch-plus",
+    name: "Lockwood 001Touch Plus Keyless Deadlatch",
+    category: "digital",
+    categoryLabel: "Digital Locks",
+    image: "images/lockwood-001touch.svg",
+    price: 429.00,
+    installPrice: 195.00,
+    badge: "Keyless Entry",
+    shortDesc: "Modern keyless touchscreen deadlatch combining Lockwood's trusted 001 body with PIN code and smart-home convenience.",
+    specs: [
+      "Replaces standard Lockwood 001 deadlatch footprint",
+      "Backlit touch keypad with up to 20 user PIN codes",
+      "Auto-relock and privacy lockout modes built in",
+      "Mechanical key override for complete peace of mind"
+    ]
+  },
+  {
+    id: "lockwood-001-deadlatch",
+    name: "Lockwood 001 Double Cylinder Deadlatch",
+    category: "locks",
+    categoryLabel: "Mechanical Locks",
+    image: "images/lockwood-001.svg",
+    price: 169.00,
+    installPrice: 135.00,
+    badge: "Classic NZ Spec",
+    shortDesc: "New Zealand's iconic high-security residential deadlatch with dual-cylinder deadlocking and heavy-duty strike.",
+    specs: [
+      "18mm stainless steel latch bolt with anti-jimmy protection",
+      "Keyed from inside and outside for maximum security",
+      "Cut-resistant case & 5-pin tumbler cylinder (rekeyable)",
+      "Available in Satin Chrome, Chrome Plate & Everbrass"
+    ]
+  },
+  {
+    id: "carbine-nk1-digital-lever",
+    name: "Carbine NK1 Digital Entrance Lever Set",
+    category: "digital",
+    categoryLabel: "Digital Locks",
+    image: "images/carbine-nk1.svg",
+    price: 279.00,
+    installPrice: 160.00,
+    badge: "Commercial Grade",
+    shortDesc: "Heavy-duty digital push-button entrance lever lock ideal for offices, clinics, and side doors.",
+    specs: [
+      "100% mechanical push-button operation — no batteries needed",
+      "Easy on-door code change with C4 key override",
+      "Heavy-duty commercial lever handle with passage option",
+      "Weather-resistant satin chrome finish"
+    ]
+  },
+  {
+    id: "brava-commercial-lever",
+    name: "Brava Commercial 6-Pin Entrance Lever Set",
+    category: "locks",
+    categoryLabel: "Mechanical Locks",
+    image: "images/brava-lever.svg",
+    price: 129.00,
+    installPrice: 110.00,
+    badge: "Fire Rated",
+    shortDesc: "Commercial-grade cylindrical entrance lever lockset with 6-pin cylinder for offices, shops, and rentals.",
+    specs: [
+      "6-pin tumbler cylinder compatible with master key systems",
+      "Adjustable 60mm / 70mm latch backset",
+      "Fire-rated heavy-duty stainless steel rose & lever",
+      "Keyed alike or restricted key options available"
     ]
   }
 ];
