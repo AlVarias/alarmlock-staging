@@ -232,3 +232,177 @@ img { max-width: 100%; display: block; }
   .nav-menu.open { display: flex; }
   .hero-dispatch-strip, .grid-3, .grid-4, .feature-list, .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* AlarmLock Logo Styling */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.brand-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.footer-brand {
+  display: inline-block;
+  background: #FFFFFF;
+  padding: 6px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.footer-logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .brand-logo {
+    height: 38px;
+  }
+}
+
+/* Security Facts Bot Widget */
+.sec-bot-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--red-primary);
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sec-bot-fab:hover {
+  background-color: var(--red-dark);
+  transform: translateY(-2px);
+}
+.sec-bot-panel {
+  position: fixed;
+  bottom: 84px;
+  right: 22px;
+  width: 360px;
+  max-width: calc(100vw - 28px);
+  background-color: var(--white);
+  border: 2px solid var(--red-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+  z-index: 1150;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sec-bot-panel.open {
+  display: flex;
+}
+.sec-bot-header {
+  background-color: var(--red-primary);
+  color: var(--white);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec-bot-header strong {
+  display: block;
+  font-size: 1rem;
+}
+.sec-bot-header small {
+  font-size: 0.76rem;
+  opacity: 0.92;
+}
+.sec-bot-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: var(--white);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.sec-bot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: var(--off-white);
+  border-bottom: 1px solid var(--gray-200);
+}
+.sec-bot-chip {
+  background-color: var(--white);
+  color: var(--gray-800);
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sec-bot-chip:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+}
+.sec-bot-messages {
+  padding: 14px;
+  max-height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sec-bot-msg {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.sec-bot-msg.bot {
+  background-color: var(--red-light);
+  color: var(--gray-900);
+  border: 1px solid var(--red-border);
+}
+.sec-bot-msg.user {
+  background-color: var(--gray-900);
+  color: var(--white);
+  align-self: flex-end;
+  max-width: 85%;
+}
+.sec-bot-form {
+  display: flex;
+  border-top: 1px solid var(--gray-200);
+  padding: 10px;
+  gap: 8px;
+  background-color: var(--white);
+}
+.sec-bot-form input {
+  flex: 1;
+  padding: 8px 11px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+.sec-bot-form button {
+  background-color: var(--red-primary);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
