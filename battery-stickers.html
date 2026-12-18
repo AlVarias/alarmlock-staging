@@ -21,8 +21,8 @@
     .cols-2 { grid-template-columns:repeat(2, 1fr); }
     .sticker { border:1.5px dashed #94A3B8; border-radius:5px; overflow:hidden; background:#FFF; page-break-inside:avoid; display:flex; flex-direction:column; }
     .s-head { background:var(--navy); color:#FFF; padding:2.5mm 3mm; display:flex; justify-content:space-between; align-items:center; border-bottom:2.5px solid var(--red); }
-    .s-brand { font-weight:900; font-size:9.5pt; letter-spacing:-0.02em; }
-    .s-brand span { color:#FCA5A5; }
+    .s-brand { background:#FFFFFF; padding:1px 4px; border-radius:3px; display:inline-flex; align-items:center; }
+    .s-brand img { height:4.8mm; width:auto; display:block; }
     .s-tag { background:var(--red); font-size:6.5pt; font-weight:800; padding:1.5px 5px; border-radius:3px; text-transform:uppercase; }
     .s-body { padding:2.6mm 3mm; font-size:7.6pt; line-height:1.42; color:#1E293B; flex:1; }
     .s-line { display:flex; justify-content:space-between; border-bottom:1px dotted #CBD5E1; padding:0.7mm 0; }
@@ -82,7 +82,7 @@
         html += `
           <div class="sticker">
             <div class="s-head">
-              <div class="s-brand">Alarm<span>Lock</span></div>
+              <div class="s-brand"><img src="assets/alarmlock-logo.png" alt="AlarmLock" /></div>
               <div class="s-tag">Battery Service</div>
             </div>
             <div class="s-body">

@@ -1,4 +1,4 @@
-// Locky — Interactive AlarmLock NZ Security Assistant Chatbot (v19)
+// Locky — Interactive AlarmLock NZ Security Assistant Chatbot (v20)
 (function () {
   if (document.getElementById("lockyFab")) return;
 
@@ -69,17 +69,17 @@
     if (/lockwood|deadbolt|001|rekey|master key|cylinder|mechanical/.test(q)) {
       return `We supply and install <strong>Lockwood 001</strong> deadlatches (POA), High-Security Double Cylinder Deadbolts ($115 + $120 install), and Restricted Master Key Euro Cylinders ($145 + $85 install). Rekeying &amp; master key systems are done across Auckland.<br><a href="products.html?category=locks">Browse Mechanical Locks &rarr;</a>`;
     }
-    if (/dsc|hs2016|neo|paradox|spectra|magellan|alarm|sensor|jesse|jb electronics/.test(q)) {
-      return `For <strong>DSC PowerSeries Neo (HS2016)</strong> and <strong>Paradox Spectra / Magellan</strong> burglar alarms, our Alarms &amp; CCTV division is handled by <strong>Jesse Brillo at JB Electronics</strong>.<br>Call <a href="tel:0274977208">027 4977 208</a> or email <a href="mailto:jbelectronics@outlook.co.nz">jbelectronics@outlook.co.nz</a>.<br><a href="products.html?category=alarms">See Alarm Kits (POA) &rarr;</a>`;
+    if (/dsc|hs2016|neo|paradox|spectra|magellan|arrowhead|aap|risco|alarm|sensor|jesse|jb electronics/.test(q)) {
+      return `For <strong>DSC PowerSeries Neo (HS2016)</strong>, <strong>Paradox Spectra / Magellan</strong>, <strong>Arrowhead (AAP)</strong>, and <strong>RISCO</strong> burglar alarms, our Alarms &amp; CCTV division is handled by <strong>Jesse Brillo at JB Electronics</strong>.<br>Call <a href="tel:0274977208">027 4977 208</a> or email <a href="mailto:jbelectronics@outlook.co.nz">jbelectronics@outlook.co.nz</a>.<br><a href="products.html?category=alarms">See Alarm Kits (POA) &rarr;</a>`;
     }
-    if (/cctv|camera|provision|uniview|nvr|4k|4mp/.test(q)) {
-      return `We offer trade-grade <strong>Provision-ISR 4K UHD</strong> and <strong>Uniview 4MP IP</strong> camera packages (POA) with local NVR storage and smartphone viewing. Contact <strong>Jesse at JB Electronics</strong> on <a href="tel:0274977208">027 4977 208</a> for a tailored site quote.<br><a href="products.html?category=cctv">See CCTV Packages &rarr;</a>`;
+    if (/cctv|camera|provision|hikvision.*cam|turret|uniview|nvr|4k|4mp/.test(q)) {
+      return `We offer trade-grade <strong>Provision-ISR 4K UHD</strong>, <strong>Hikvision IP Turret</strong>, and <strong>Uniview 4MP IP</strong> camera packages (POA) with local NVR storage and smartphone viewing. Contact <strong>Jesse at JB Electronics</strong> on <a href="tel:0274977208">027 4977 208</a> for a tailored site quote.<br><a href="products.html?category=cctv">See CCTV Packages &rarr;</a>`;
     }
     if (/car|auto|transponder|key|remote|garage|battery|cr2032|27a/.test(q)) {
       return `We cut &amp; code <strong>Automotive Transponder Car Keys ($185)</strong>, supply replacement <strong>Garage &amp; Gate Remotes ($68)</strong>, and stock lithium batteries (<strong>$14.50</strong> 2-pack) with free signal testing at our East Tamaki workshop.<br><a href="products.html?category=remotes">View Remotes &amp; Batteries &rarr;</a>`;
     }
-    if (/gate|sliding|motor|600kg|automat/.test(q)) {
-      return `Our <strong>Automated Sliding Gate Motor Kit (600kg)</strong> is <strong>$890.00 NZD</strong> supply only (or <strong>+$450.00</strong> install) — complete with 2 remotes, safety photocells, and manual override key.<br><a href="products.html?category=gates">See Gate Automation &rarr;</a>`;
+    if (/gate|sliding|motor|600kg|bft|deimos|hikvision.*gate|automat/.test(q)) {
+      return `We supply &amp; service <strong>BFT Deimos Ultra</strong> (POA) and <strong>Hikvision Automatic Sliding Gate Motors</strong> (POA), plus our complete <strong>600kg Sliding Gate Motor Kit</strong> at <strong>$890.00 NZD</strong> supply only (or <strong>+$450.00</strong> install).<br><a href="products.html?category=gates">See Gate Automation &rarr;</a>`;
     }
     if (/pspla|licen|nzbn|legal|qualif|certif|about/.test(q)) {
       return `<strong>AlarmLock Security Services Limited</strong> (NZBN: <code>9429041774168</code>) has served Auckland for 25+ years. Check our <a href="about.html#pspla">PSPLA &amp; Compliance section</a> on the About page for company credentials and our interactive property security checklist.`;
@@ -93,7 +93,7 @@
     if (/sticker|print|flyer|card/.test(q)) {
       return `Looking for our print station? Open <a href="print-a4-max.html">A4 Max Print Station</a>, <a href="flyer.html">Promotional Flyer</a>, or <a href="battery-stickers.html">Battery Service Stickers</a>.`;
     }
-    return `I can help with <strong>Yale 3109 digital locks</strong>, <strong>Lockwood deadbolts</strong>, <strong>DSC/Paradox alarms</strong>, <strong>Provision-ISR/Uniview CCTV</strong>, <strong>car keys &amp; remotes</strong>, <strong>PSPLA info</strong>, or <strong>bookings</strong>! Or call us free on <a href="tel:0800420420">0800 420 420</a>.`;
+    return `I can help with <strong>Yale 3109 digital locks</strong>, <strong>Lockwood deadbolts</strong>, <strong>DSC/Paradox/Arrowhead/RISCO alarms</strong>, <strong>Provision-ISR/Hikvision/Uniview CCTV</strong>, <strong>car keys &amp; remotes</strong>, <strong>PSPLA info</strong>, or <strong>bookings</strong>! Or call us free on <a href="tel:0800420420">0800 420 420</a>.`;
   }
 
   function openBot() {

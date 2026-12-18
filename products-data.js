@@ -1,5 +1,5 @@
-// AlarmLock NZ v19 — White-Label Trade-Grade Security Product Catalogue
-// Note: Intrusion alarm and CCTV packages are supplied as tailored quotes (POA).
+// AlarmLock NZ v20 — White-Label Trade-Grade Security Product Catalogue
+// Note: Intrusion alarm, CCTV, and specialist gate systems are supplied as tailored quotes (POA).
 
 const ALARMLOCK_PRODUCTS = [
   {
@@ -8,6 +8,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "digital",
     categoryLabel: "Digital Locks",
     image: "assets/images/yale-3109.svg",
+    isPhoto: false,
     price: 549.00,
     installPrice: 220.00,
     badge: "Best Seller",
@@ -25,6 +26,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "digital",
     categoryLabel: "Digital Locks",
     image: "assets/images/smart-deadbolt.svg",
+    isPhoto: false,
     price: 389.00,
     installPrice: 165.00,
     badge: "Keyless Entry",
@@ -42,6 +44,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "digital",
     categoryLabel: "Digital Locks",
     image: "assets/images/keypad-lock.svg",
+    isPhoto: false,
     price: 325.00,
     installPrice: 180.00,
     badge: "Commercial Grade",
@@ -59,6 +62,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "locks",
     categoryLabel: "Mechanical Locks",
     image: "assets/images/lockwood-001.svg",
+    isPhoto: false,
     price: 0,
     installPrice: 0,
     isPOA: true,
@@ -77,6 +81,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "locks",
     categoryLabel: "Mechanical Locks",
     image: "assets/images/deadbolt-set.svg",
+    isPhoto: false,
     price: 115.00,
     installPrice: 120.00,
     badge: "Insurance Spec",
@@ -94,6 +99,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "locks",
     categoryLabel: "Mechanical Locks",
     image: "assets/images/master-cylinder.svg",
+    isPhoto: false,
     price: 145.00,
     installPrice: 85.00,
     badge: "Restricted Key",
@@ -111,6 +117,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "automotive",
     categoryLabel: "Automotive Keys",
     image: "assets/images/transponder-key.svg",
+    isPhoto: false,
     price: 185.00,
     installPrice: 0,
     badge: "Cut & Coded",
@@ -128,12 +135,13 @@ const ALARMLOCK_PRODUCTS = [
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
     image: "assets/images/gate-remote.svg",
+    isPhoto: false,
     price: 68.00,
     installPrice: 0,
     badge: "Ready to Code",
     shortDesc: "Genuine and compatible rolling-code replacement transmitters for major NZ garage door and gate openers.",
     specs: [
-      "Compatible with Merlin, Dominator, B&D, ATA, Nice & FAAC",
+      "Compatible with Merlin, Dominator, B&D, ATA, Nice, BFT & FAAC",
       "Includes fresh lithium battery pre-installed",
       "Simple pairing instructions or in-store coding",
       "Compact keyring design with protective slide cover"
@@ -145,6 +153,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
     image: "assets/images/remote-battery.svg",
+    isPhoto: false,
     price: 14.50,
     installPrice: 0,
     badge: "In Stock",
@@ -157,11 +166,50 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
+    id: "gate-bft-deimos",
+    name: "BFT Deimos Ultra Sliding Gate Motor Kit",
+    category: "gates",
+    categoryLabel: "Gate Automation",
+    image: "assets/images/gate-bft-deimos.png",
+    isPhoto: true,
+    price: 0,
+    installPrice: 0,
+    isPOA: true,
+    badge: "Italian Trade Grade",
+    shortDesc: "Proven 24V residential & light-commercial sliding gate operator with rolling-code remote and keyed manual release.",
+    specs: [
+      "D-Track obstacle detection & smooth soft-start/stop operation",
+      "Front-facing control unit for easy setup & diagnostics",
+      "Keyed manual override lever for power outages",
+      "Tailored supply, rack & installation quote across Auckland"
+    ]
+  },
+  {
+    id: "gate-hikvision-motor",
+    name: "Hikvision Automatic Sliding Gate Motor",
+    category: "gates",
+    categoryLabel: "Gate Automation",
+    image: "assets/images/gate-hikvision-motor.jpg",
+    isPhoto: true,
+    price: 0,
+    installPrice: 0,
+    isPOA: true,
+    badge: "Smart Gate Access",
+    shortDesc: "Heavy-duty weather-sealed sliding gate motor designed for modern residential driveways and commercial entrances.",
+    specs: [
+      "Durable enclosed housing built for NZ coastal & rain exposure",
+      "Pairs cleanly with safety photocells, keypads & intercom access",
+      "Manual release override for power cuts",
+      "Site inspection & tailored pricing on request (POA)"
+    ]
+  },
+  {
     id: "gate-motor",
     name: "Automated Sliding Gate Motor Kit (600kg)",
     category: "gates",
     categoryLabel: "Gate Automation",
     image: "assets/images/gate-motor.svg",
+    isPhoto: false,
     price: 890.00,
     installPrice: 450.00,
     badge: "Complete Kit",
@@ -178,7 +226,8 @@ const ALARMLOCK_PRODUCTS = [
     name: "DSC PowerSeries Neo HS2016 Alarm Kit",
     category: "alarms",
     categoryLabel: "Burglar Alarms",
-    image: "assets/images/dsc-neo-hs2016.svg",
+    image: "assets/images/alarm-dsc.png",
+    isPhoto: true,
     price: 0,
     installPrice: 0,
     isPOA: true,
@@ -196,7 +245,8 @@ const ALARMLOCK_PRODUCTS = [
     name: "Paradox Spectra / Magellan Alarm Package",
     category: "alarms",
     categoryLabel: "Burglar Alarms",
-    image: "assets/images/paradox-spectra.svg",
+    image: "assets/images/alarm-paradox.png",
+    isPhoto: true,
     price: 0,
     installPrice: 0,
     isPOA: true,
@@ -210,21 +260,79 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
+    id: "arrowhead-aap-alarm",
+    name: "Arrowhead (AAP) Elite Alarm System",
+    category: "alarms",
+    categoryLabel: "Burglar Alarms",
+    image: "assets/images/alarm-arrowhead.png",
+    isPhoto: true,
+    price: 0,
+    installPrice: 0,
+    isPOA: true,
+    badge: "NZ Favourite",
+    shortDesc: "New Zealand designed Arrowhead Alarm Products keypad & panel solution built for reliable home and commercial protection.",
+    specs: [
+      "Easy-read backlit LCD keypad with quick Arm, Stay & Bypass keys",
+      "Multi-area partitioning & flexible zone expansion",
+      "Remote app & monitoring options available",
+      "Supply, programming & servicing via JB Electronics (027 4977 208)"
+    ]
+  },
+  {
+    id: "risco-touch-alarm",
+    name: "RISCO Touchscreen Smart Alarm System",
+    category: "alarms",
+    categoryLabel: "Burglar Alarms",
+    image: "assets/images/alarm-risco.png",
+    isPhoto: true,
+    price: 0,
+    installPrice: 0,
+    isPOA: true,
+    badge: "Smart Hybrid",
+    shortDesc: "Modern wall-mounted touchscreen intrusion panel supporting hybrid wired/wireless zones and mobile app arming.",
+    specs: [
+      "Intuitive colour touchscreen interface for home or office",
+      "Multi-partition control with smart alerts & automation options",
+      "Supports indoor/outdoor detectors & pet-immune PIR sensors",
+      "Tailored quote & installation via JB Electronics (027 4977 208)"
+    ]
+  },
+  {
     id: "provision-isr-4k",
-    name: "Provision-ISR 4K UHD CCTV System",
+    name: "Provision-ISR 4K UHD CCTV NVR Kit",
     category: "cctv",
     categoryLabel: "CCTV Cameras",
-    image: "assets/images/provision-isr-4k.svg",
+    image: "assets/images/cctv-provision-2cam.png",
+    isPhoto: true,
     price: 0,
     installPrice: 0,
     isPOA: true,
     badge: "4K Surveillance",
-    shortDesc: "Commercial-grade 4K PoE turret/bullet camera and NVR recording kit with mobile remote viewing.",
+    shortDesc: "Commercial-grade Provision-ISR turret cameras paired with a dedicated NVR recorder and mobile remote viewing.",
     specs: [
-      "Crystal-clear 4K UHD recording with smart AI event detection",
+      "Crystal-clear 4K UHD recording with Check Point embedded security",
       "Weatherproof IP67 housings with crisp night vision",
-      "Dedicated NVR storage — zero mandatory monthly cloud fees",
+      "Dedicated local NVR storage — zero mandatory monthly cloud fees",
       "Site assessment & quote via JB Electronics (027 4977 208)"
+    ]
+  },
+  {
+    id: "hikvision-turret-cctv",
+    name: "Hikvision IP Turret CCTV Camera Package",
+    category: "cctv",
+    categoryLabel: "CCTV Cameras",
+    image: "assets/images/cctv-hikvision-turret.png",
+    isPhoto: true,
+    price: 0,
+    installPrice: 0,
+    isPOA: true,
+    badge: "Pro CCTV",
+    shortDesc: "High-definition Hikvision turret camera & NVR surveillance package with smart motion alerts and low-light night vision.",
+    specs: [
+      "Compact weather-resistant turret dome housing for eaves & soffits",
+      "Crisp day & low-light IR/colour night recording",
+      "Instant mobile push alerts & playback via smartphone app",
+      "Custom 2, 4, 6, or 8+ camera quotes via JB Electronics (027 4977 208)"
     ]
   },
   {
@@ -233,6 +341,7 @@ const ALARMLOCK_PRODUCTS = [
     category: "cctv",
     categoryLabel: "CCTV Cameras",
     image: "assets/images/uniview-4mp-ip.svg",
+    isPhoto: false,
     price: 0,
     installPrice: 0,
     isPOA: true,

@@ -1,4 +1,4 @@
-/* AlarmLock New Zealand — v19 Red, White & Deep Navy-Slate Theme */
+/* AlarmLock New Zealand — v20 Red, White & Deep Navy-Slate Theme */
 :root {
   --red-primary: #D91E2A;
   --red-dark: #A6141E;
@@ -65,7 +65,7 @@ img { max-width: 100%; display: block; }
 }
 .nav-inner { display: flex; justify-content: space-between; align-items: center; height: 78px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.brand-logo-img { height: 48px; width: auto; }
+.brand-logo-img { height: 44px; width: auto; max-width: 196px; object-fit: contain; }
 .nav-right { display: flex; align-items: center; gap: 10px; }
 .nav-menu { display: flex; align-items: center; gap: 4px; }
 .nav-link {
@@ -510,4 +510,75 @@ img { max-width: 100%; display: block; }
 }
 @media print {
   .top-bar, .navbar, .locky-fab, .locky-panel, .cart-drawer, .drawer-backdrop { display: none !important; }
+}
+
+
+/* v20 Studio Real-Photo Product Cards & Trusted Brands Strip */
+.shop-img-wrap.is-photo {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 10px;
+}
+.shop-img-wrap.is-photo img {
+  object-fit: contain;
+}
+.modal-img-box {
+  background: var(--navy-deep);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+.modal-img-box.is-photo {
+  background: #FFFFFF;
+  border: 1px solid var(--gray-200);
+  padding: 14px;
+}
+.modal-img-box.is-photo img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+}
+.cart-item img.is-photo {
+  background-color: #FFFFFF;
+  object-fit: contain;
+  padding: 2px;
+}
+.brands-strip {
+  padding: 28px 0;
+  background-color: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+}
+.brands-strip-label {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-600);
+  margin-bottom: 14px;
+}
+.brands-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.brand-chip {
+  background-color: var(--off-white);
+  border: 1px solid var(--gray-200);
+  color: var(--navy-slate);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  transition: var(--transition);
+}
+.brand-chip:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+  background-color: var(--red-light);
 }

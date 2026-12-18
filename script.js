@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Shopping / Quote Cart State
-  const CART_KEY = "alarmlock_nz_cart_v19";
+  const CART_KEY = "alarmlock_nz_cart_v20";
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { cart = []; }
 
@@ -41,6 +41,8 @@ document.addEventListener("DOMContentLoaded", () => {
         id: product.id,
         name: product.name,
         image: product.image,
+        isPhoto: Boolean(product.isPhoto),
+        category: product.category || "",
         option: optionLabel,
         price: isPOA ? 0 : Number(unitPrice),
         isPOA: Boolean(isPOA),
@@ -125,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cartBody.innerHTML = `
         <div style="text-align:center; padding:48px 16px;">
           <p style="font-weight:800; color:var(--navy-slate); font-size:1.05rem; margin-bottom:8px;">Your cart is empty</p>
-          <p style="color:var(--gray-600); font-size:0.9rem; margin-bottom:20px;">Add digital locks, mechanical locks, car keys, remotes, or request a quote on DSC, Paradox, Provision-ISR &amp; Uniview kits.</p>
+          <p style="color:var(--gray-600); font-size:0.9rem; margin-bottom:20px;">Add digital locks, mechanical locks, car keys, remotes, or request a quote on DSC, Paradox, Arrowhead, RISCO, Provision-ISR, Hikvision, Uniview &amp; BFT systems.</p>
           <a href="products.html" class="btn btn-primary btn-sm">Browse Security Products</a>
         </div>
       `;
@@ -180,7 +182,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const totalLine = hasPOA && totalPrice === 0 ? "POA (Quote Requested)" : formatNZD(totalPrice) + " NZD" + (hasPOA ? " + POA items" : "");
         const fullOrderText = `AlarmLock NZ Request #${orderRef}\nCustomer: ${cName}\nPhone: ${cPhone}\nEmail: ${cEmail}\nMethod: ${cMethod}\nNotes: ${cNotes || "None"}\n\nItems:\n${itemsSummary}\n\nEstimated Total: ${totalLine}`;
         const mailtoHref = `mailto:info@alarmlock.co.nz?subject=${encodeURIComponent("AlarmLock Order/Quote #" + orderRef + " - " + cName)}&body=${encodeURIComponent(fullOrderText)}`;
-        const jbNote = cart.some((i) => i.id === "dsc-neo-hs2016" || i.id === "paradox-spectra-magellan" || i.id === "provision-isr-4k" || i.id === "uniview-4mp-ip")
+        const jbNote = cart.some((i) => i.category === "alarms" || i.category === "cctv" || ["dsc-neo-hs2016","paradox-spectra-magellan","arrowhead-aap-alarm","risco-touch-alarm","provision-isr-4k","hikvision-turret-cctv","uniview-4mp-ip"].includes(i.id))
           ? `<p style="margin-top:8px; font-size:0.82rem; color:#0F172A;"><strong>Alarm / CCTV items detected:</strong> You can also email Jesse at JB Electronics (<a href="mailto:jbelectronics@outlook.co.nz" style="text-decoration:underline; color:#0284C7;">jbelectronics@outlook.co.nz</a>) or call <a href="tel:0274977208" style="font-weight:800; color:#D91E2A;">027 4977 208</a>.</p>`
           : "";
 
@@ -212,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     cartBody.innerHTML = cart.map((item) => `
       <div class="cart-item">
-        <img src="${item.image}" alt="${escapeHtml(item.name)}" />
+        <img src="${item.image}" alt="${escapeHtml(item.name)}" class="${item.isPhoto ? "is-photo" : ""}" />
         <div class="cart-item-info">
           <div class="cart-item-title">${escapeHtml(item.name)}</div>
           <div class="cart-item-opt">${escapeHtml(item.option)} &bull; ${item.isPOA ? "POA Quote" : formatNZD(item.price) + " each"}</div>
@@ -282,8 +284,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const specsList = product.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
       productModalContent.innerHTML = `
         <div class="modal-grid">
-          <div style="background:var(--navy-deep); border-radius:12px; overflow:hidden; display:flex; align-items:center;">
-            <img src="${product.image}" alt="${escapeHtml(product.name)}" style="width:100%; height:auto;" />
+          <div class="modal-img-box ${product.isPhoto ? "is-photo" : ""}">
+            <img src="${product.image}" alt="${escapeHtml(product.name)}" />
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
@@ -332,7 +334,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
       const filtered = ALARMLOCK_PRODUCTS.filter((p) => {
         const matchCat = activeCategory === "all" || p.category === activeCategory;
-        const matchText = !query || p.name.toLowerCase().includes(query) || p.shortDesc.toLowerCase().includes(query) || p.categoryLabel.toLowerCase().includes(query);
+        const matchText = !query || p.name.toLowerCase().includes(query) || p.shortDesc.toLowerCase().includes(query) || p.categoryLabel.toLowerCase().includes(query) || (p.badge || "").toLowerCase().includes(query) || (p.specs || []).join(" ").toLowerCase().includes(query);
         return matchCat && matchText;
       });
       if (noResultsMsg) noResultsMsg.style.display = filtered.length === 0 ? "block" : "none";
@@ -341,7 +343,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const hasInstall = !product.isPOA && product.installPrice > 0;
         return `
           <article class="shop-card">
-            <div class="shop-img-wrap" data-qv="${product.id}">
+            <div class="shop-img-wrap ${product.isPhoto ? "is-photo" : ""}" data-qv="${product.id}">
               <span class="shop-badge">${escapeHtml(product.badge)}</span>
               <img src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" />
               <span class="quick-view-pill">Quick View &amp; Specs</span>
