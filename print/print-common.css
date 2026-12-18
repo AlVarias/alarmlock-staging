@@ -1,0 +1,86 @@
+@page { size: A4 portrait; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #CBD5E1;
+  color: #0F172A;
+  padding: 18px;
+}
+.p-toolbar {
+  width: 210mm; max-width: 100%;
+  margin: 0 auto 14px;
+  background: #0B1F3A; color: #FFFFFF;
+  padding: 12px 18px; border-radius: 10px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  border-bottom: 3px solid #D91E2A;
+}
+.p-toolbar a, .p-toolbar button {
+  background: #D91E2A; color: #FFFFFF; border: none; border-radius: 7px;
+  padding: 8px 14px; font-weight: 800; font-size: 0.84rem; text-decoration: none; cursor: pointer;
+}
+.p-toolbar a.back { background: rgba(255,255,255,0.14); }
+.a4 {
+  width: 210mm; height: 297mm;
+  margin: 0 auto;
+  background: #FFFFFF;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 14px 40px rgba(11,31,58,0.22);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.f-top {
+  background: linear-gradient(125deg, #D91E2A 0%, #A6141E 100%);
+  color: #FFFFFF;
+  padding: 14mm 14mm 11mm;
+  border-bottom: 3.5mm solid #0B1F3A;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.f-brand { font-size: 28pt; font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+.f-brand span { color: #0B1F3A; background: #FFFFFF; padding: 0 6px; border-radius: 6px; margin-left: 3px; }
+.f-kicker { font-size: 9pt; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.94; margin-top: 2mm; }
+.f-call-badge {
+  background: #0B1F3A; color: #FFFFFF; padding: 4mm 6mm; border-radius: 10px; text-align: center;
+  border: 2px solid #FFFFFF; flex-shrink: 0;
+}
+.f-call-badge small { display: block; font-size: 7.5pt; letter-spacing: 0.08em; text-transform: uppercase; color: #FCA5A5; font-weight: 800; }
+.f-call-badge strong { font-size: 19pt; font-weight: 900; }
+.f-body { flex: 1; padding: 12mm 14mm 8mm; display: flex; flex-direction: column; gap: 7mm; }
+.f-hero-title { font-size: 27pt; font-weight: 900; color: #0B1F3A; line-height: 1.08; letter-spacing: -0.025em; }
+.f-hero-title span { color: #D91E2A; }
+.f-sub { font-size: 12pt; color: #334155; font-weight: 600; line-height: 1.4; }
+.f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.f-card {
+  background: #F8FAFC; border: 1.5px solid #CBD5E1; border-left: 2mm solid #D91E2A;
+  border-radius: 8px; padding: 4.5mm 5mm;
+}
+.f-card.navy { border-left-color: #0B1F3A; }
+.f-card h3 { font-size: 12pt; font-weight: 900; color: #0B1F3A; margin-bottom: 1.5mm; }
+.f-card p, .f-card li { font-size: 9.8pt; color: #334155; line-height: 1.4; }
+.f-card ul { padding-left: 4.5mm; }
+.f-highlight {
+  background: #FEF2F2; border: 2px solid #D91E2A; border-radius: 10px;
+  padding: 5mm 6mm; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.f-brands { display: flex; flex-wrap: wrap; gap: 2.5mm; }
+.f-brands span {
+  background: #0B1F3A; color: #FFFFFF; font-size: 8.5pt; font-weight: 900;
+  padding: 2mm 4mm; border-radius: 6px; letter-spacing: 0.04em;
+}
+.f-foot {
+  background: #0B1F3A; color: #FFFFFF; padding: 8mm 14mm;
+  border-top: 3mm solid #D91E2A;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.f-foot-info h4 { font-size: 15pt; font-weight: 900; margin-bottom: 1.5mm; }
+.f-foot-info p { font-size: 9.2pt; color: #CBD5E1; line-height: 1.45; }
+.f-qr { background: #FFFFFF; padding: 2mm; border-radius: 8px; text-align: center; flex-shrink: 0; }
+.f-qr img { width: 25mm; height: 25mm; display: block; }
+.f-qr small { display: block; font-size: 6.5pt; color: #0B1F3A; font-weight: 900; margin-top: 1mm; text-transform: uppercase; }
+.f-visual { display: flex; justify-content: center; background: #F1F5F9; border-radius: 10px; padding: 3mm; border: 1.5px solid #E2E8F0; }
+.f-visual img { max-height: 62mm; width: auto; }
+@media print {
+  body { background: #FFFFFF; padding: 0; }
+  .p-toolbar { display: none !important; }
+  .a4 { box-shadow: none; margin: 0; }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Local Drop 2-Up Flyer (A5 x 2 on A4) | AlarmLock Ltd</title>
+  <link rel="stylesheet" href="print-common.css" />
+  <style>
+    .drop-sheet {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #FFFFFF;
+      display: grid; grid-template-rows: 1fr 1fr;
+      box-shadow: 0 14px 40px rgba(11,31,58,0.22);
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .drop-half {
+      padding: 8mm 12mm; display: flex; flex-direction: column; justify-content: space-between;
+      border-bottom: 0.4mm dashed #64748B; position: relative; overflow: hidden;
+    }
+    .drop-half:last-child { border-bottom: none; }
+    .dh-head {
+      background: #D91E2A; color: #FFFFFF; border-radius: 9px; padding: 4mm 6mm;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2mm solid #0B1F3A;
+    }
+    .dh-brand { font-size: 22pt; font-weight: 900; }
+    .dh-brand span { color: #0B1F3A; background: #FFFFFF; padding: 0 5px; border-radius: 5px; }
+    .dh-num { font-size: 18pt; font-weight: 900; }
+    .dh-mid { display: grid; grid-template-columns: 1.45fr 0.55fr; gap: 6mm; align-items: center; }
+    .dh-mid h2 { font-size: 18pt; font-weight: 900; color: #0B1F3A; line-height: 1.12; margin-bottom: 2.5mm; }
+    .dh-mid h2 span { color: #D91E2A; }
+    .dh-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 4mm; font-size: 9.8pt; font-weight: 800; color: #1E293B; }
+    .dh-qr { text-align: center; background: #F8FAFC; border: 2px solid #0B1F3A; border-radius: 10px; padding: 3mm; }
+    .dh-qr img { width: 29mm; height: 29mm; margin: 0 auto; display: block; }
+    .dh-qr small { display: block; font-size: 7.2pt; font-weight: 900; color: #0B1F3A; margin-top: 1.5mm; text-transform: uppercase; }
+    .dh-foot {
+      background: #0B1F3A; color: #FFFFFF; border-radius: 8px; padding: 3.5mm 6mm;
+      font-size: 8.6pt; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+    }
+    @media print { .drop-sheet { box-shadow: none; margin: 0; } }
+  </style>
+</head>
+<body>
+  <div class="p-toolbar">
+    <a href="index.html" class="back">&larr; Print Suite Hub</a>
+    <span style="font-size:0.86rem; font-weight:700;">Local Drop Flyer (2 &times; A5 per A4 Sheet &mdash; cut on dashed line)</span>
+    <button type="button" onclick="window.print()">Print A4 / Save PDF</button>
+  </div>
+  <div class="drop-sheet" id="dropSheet"></div>
+  <script>
+    const half = `
+      <section class="drop-half">
+        <div class="dh-head">
+          <div><div class="dh-brand">Alarm<span>Lock</span></div><div style="font-size:7.5pt; font-weight:800; letter-spacing:0.08em; text-transform:uppercase;">Your Local East Tamaki &amp; Auckland Security Team</div></div>
+          <div style="text-align:right;"><div style="font-size:7pt; font-weight:800; color:#FEF2F2; letter-spacing:0.08em;">FREEPHONE</div><div class="dh-num">0800 420 420</div></div>
+        </div>
+        <div class="dh-mid">
+          <div>
+            <h2>Keep This Handy for <span>Fast, Local Security Help</span></h2>
+            <div class="dh-list">
+              <div>&#10003; Emergency Lockouts</div><div>&#10003; DSC &amp; Paradox Alarms</div>
+              <div>&#10003; Yale Digital Locks</div><div>&#10003; Provision-ISR 4K CCTV</div>
+              <div>&#10003; Rekeying &amp; Deadbolts</div><div>&#10003; Automatic Gate Motors</div>
+              <div>&#10003; Transponder Car Keys</div><div>&#10003; Remotes &amp; Batteries</div>
+            </div>
+            <p style="font-size:8.6pt; color:#475569; margin-top:3.5mm; font-weight:700;">Serving East Tamaki, Botany, Flat Bush, Pakuranga, Howick, Manukau, Papakura, Takanini, Mt Wellington &amp; Greater Auckland.</p>
+          </div>
+          <div class="dh-qr">
+            <img src="../images/qr-website.svg" alt="QR code" />
+            <small>Scan &amp; Save<br>alarmlock.co.nz</small>
+          </div>
+        </div>
+        <div class="dh-foot">
+          <span>Unit 3, 19 Ormiston Rd, East Tamaki 2016 &bull; Mob: 021 946 115</span>
+          <span style="color:#FCA5A5;">PSPLA Licensed &bull; L4 Cert</span>
+        </div>
+      </section>`;
+    document.getElementById("dropSheet").innerHTML = half + half;
+  </script>
+</body>
+</html>
