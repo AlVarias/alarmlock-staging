@@ -4,146 +4,372 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Mel Garcia — Director | AlarmLock Total Security</title>
-  <meta name="description" content="Digital NFC & QR calling card for Mel Garcia, Director at AlarmLock Security Services Limited, East Tamaki, Auckland." />
+  <title>Mel Garcia &mdash; Director &amp; Locksmith | AlarmLock Ltd</title>
+  <meta name="description" content="Digital calling card for Mel Garcia, Director and Locksmith at AlarmLock Ltd, Auckland." />
   <style>
-    :root { --red:#D91E2A; --red-dark:#A6141E; --navy:#0B1426; --navy-mid:#1E293B; --white:#FFFFFF; --off:#F8FAFC; --border:#E2E8F0; --muted:#475569; }
+    :root { --red:#D91E2A; --red-d:#A6141E; --navy:#0B1426; --navy-m:#13203A; --white:#FFFFFF; --off:#F8FAFC; --g200:#E2E8F0; --g600:#475569; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(155deg, #0B1426 0%, #1E293B 55%, #450A0A 100%);
-      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px 14px; color:#0F172A;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:linear-gradient(160deg, #FEF2F2 0%, #F1F5F9 52%, #0B1426 140%);
+      min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px 14px;
     }
-    .shell { width:100%; max-width:430px; background:var(--white); border-radius:22px; border:2px solid var(--red); box-shadow:0 24px 54px rgba(0,0,0,0.45); overflow:hidden; }
-    .banner { background:linear-gradient(135deg, var(--navy) 0%, var(--red-dark) 100%); color:var(--white); padding:22px 22px 54px; text-align:center; }
-    .banner img { height:38px; margin:0 auto 6px; background:var(--white); padding:4px 10px; border-radius:8px; }
-    .banner small { font-size:0.74rem; letter-spacing:0.1em; text-transform:uppercase; opacity:0.9; font-weight:700; }
-    .avatar-wrap { display:flex; justify-content:center; margin-top:-42px; }
-    .avatar { width:84px; height:84px; border-radius:50%; background:var(--white); border:4px solid var(--red); display:flex; align-items:center; justify-content:center; font-size:1.75rem; font-weight:900; color:var(--navy); box-shadow:0 8px 20px rgba(0,0,0,0.18); }
-    .id { text-align:center; padding:12px 22px 18px; border-bottom:1px solid var(--border); }
-    .id h1 { font-size:1.6rem; font-weight:900; color:var(--navy); }
-    .role { display:inline-block; margin-top:6px; background:#FEF2F2; color:var(--red); border:1px solid #FECACA; border-radius:999px; padding:4px 14px; font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; }
-    .id p { font-size:0.85rem; color:var(--muted); margin-top:10px; line-height:1.45; }
-    .ctas { padding:16px 20px 8px; display:grid; grid-template-columns:1fr auto; gap:10px; }
-    .btn-save { background:var(--red); color:var(--white); border:none; border-radius:12px; padding:13px 16px; font-weight:800; font-size:0.96rem; cursor:pointer; }
-    .btn-save:hover { background:var(--red-dark); }
-    .btn-qr { background:var(--navy); color:var(--white); border:none; border-radius:12px; padding:13px 16px; font-weight:800; font-size:0.92rem; cursor:pointer; }
-    .qr-box { display:none; margin:8px 20px 14px; padding:16px; background:var(--off); border:1.5px dashed var(--red); border-radius:14px; text-align:center; }
-    .qr-box.open { display:block; }
-    .qr-box img { margin:10px auto; background:#FFF; padding:8px; border-radius:10px; border:1px solid var(--border); width:168px; height:168px; }
-    .list { padding:10px 20px 20px; display:flex; flex-direction:column; gap:9px; }
-    .row { display:flex; align-items:center; gap:12px; padding:11px 14px; background:var(--off); border:1px solid var(--border); border-radius:12px; text-decoration:none; color:inherit; transition:0.18s; }
+    .card-shell { width:100%; max-width:440px; background:var(--white); border-radius:22px; border:2px solid var(--navy); box-shadow:0 22px 48px rgba(11,20,38,0.22); overflow:hidden; }
+    .card-banner { background:linear-gradient(135deg, var(--red) 0%, var(--red-d) 100%); color:var(--white); padding:24px 24px 56px; text-align:center; }
+    .brand-pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.34); padding:6px 14px; border-radius:999px; font-size:0.84rem; font-weight:800; letter-spacing:0.04em; }
+    .brand-sub { font-size:0.75rem; opacity:0.92; margin-top:6px; letter-spacing:0.06em; text-transform:uppercase; }
+    .avatar-wrap { display:flex; justify-content:center; margin-top:-44px; position:relative; z-index:2; }
+    .avatar-circle { width:88px; height:88px; border-radius:50%; background:var(--navy); border:4px solid var(--white); box-shadow:0 8px 20px rgba(11,20,38,0.22); display:flex; align-items:center; justify-content:center; font-size:1.78rem; font-weight:800; color:var(--white); }
+    .identity { text-align:center; padding:14px 24px 18px; border-bottom:1px solid var(--g200); }
+    .identity h1 { font-size:1.68rem; font-weight:800; color:var(--navy); letter-spacing:-0.02em; }
+    .role-badge { display:inline-block; margin-top:6px; background:#FEF2F2; color:var(--red); border:1px solid #FECACA; font-size:0.82rem; font-weight:800; padding:4px 14px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; }
+    .identity p { font-size:0.85rem; color:var(--g600); margin-top:10px; line-height:1.45; }
+    .cta-section { padding:16px 22px 8px; display:grid; grid-template-columns:1fr auto; gap:10px; }
+    .btn-save { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--red); color:var(--white); border:2px solid var(--red); border-radius:12px; padding:13px 16px; font-size:0.98rem; font-weight:800; cursor:pointer; font-family:inherit; }
+    .btn-save:hover { background:var(--red-d); }
+    .btn-qr { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--white); color:var(--navy); border:2px solid var(--navy); border-radius:12px; padding:13px 14px; font-size:0.9rem; font-weight:800; cursor:pointer; font-family:inherit; }
+    .btn-qr:hover { background:var(--off); }
+    .qr-drawer { display:none; margin:8px 22px 14px; padding:16px; background:var(--off); border:1.5px dashed var(--red); border-radius:14px; text-align:center; }
+    .qr-drawer.open { display:block; }
+    .qr-frame { background:var(--white); padding:10px; border-radius:12px; border:1px solid var(--g200); display:inline-block; margin:10px 0; }
+    .qr-frame svg { width:176px; height:176px; display:block; }
+    .qr-url { font-size:0.74rem; color:var(--g600); word-break:break-all; margin-bottom:10px; }
+    .contact-list { padding:10px 22px 20px; display:flex; flex-direction:column; gap:9px; }
+    .row { display:flex; align-items:center; gap:13px; padding:12px 14px; background:var(--off); border:1px solid var(--g200); border-radius:12px; text-decoration:none; color:inherit; }
     .row:hover { border-color:var(--red); background:#FEF2F2; }
-    .ico { width:38px; height:38px; border-radius:9px; background:var(--white); border:1px solid #FECACA; color:var(--red); display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; font-size:0.95rem; }
-    .row small { display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700; }
-    .row strong { font-size:0.98rem; color:var(--navy); }
-    .pair { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:2px; }
-    .mini { text-align:center; padding:10px; border-radius:10px; border:1.5px solid var(--border); background:var(--white); font-weight:800; font-size:0.86rem; color:var(--navy); text-decoration:none; cursor:pointer; }
-    .mini:hover { border-color:var(--red); color:var(--red); background:#FEF2F2; }
-    .foot { background:var(--navy); color:rgba(255,255,255,0.78); text-align:center; padding:13px 16px; font-size:0.78rem; }
-    .foot a { color:#FCA5A5; font-weight:700; text-decoration:underline; }
+    .ico { width:38px; height:38px; border-radius:10px; background:var(--white); border:1px solid #FECACA; color:var(--red); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .row small { display:block; font-size:0.71rem; font-weight:800; text-transform:uppercase; color:var(--g600); letter-spacing:0.04em; }
+    .row strong { font-size:0.99rem; font-weight:800; color:var(--navy); }
+    .pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+    .mini { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:11px 12px; border-radius:10px; font-size:0.86rem; font-weight:700; text-decoration:none; border:1.5px solid var(--g200); background:var(--white); color:var(--navy); cursor:pointer; font-family:inherit; }
+    .mini:hover { border-color:var(--red); color:var(--red); }
+    .foot { background:var(--navy); color:#CBD5E1; text-align:center; padding:14px 20px; font-size:0.78rem; border-top:3px solid var(--red); }
+    .foot a { color:#FFFFFF; font-weight:700; text-decoration:underline; }
   </style>
 </head>
-<body>
-  <main class="shell">
-    <div class="banner">
-      <img src="assets/alarmlock-logo.png" alt="AlarmLock Total Security" />
-      <small>Auckland&rsquo;s Trusted Locksmiths &amp; Security Specialists</small>
+<body data-no-bot="true">
+  <main class="card-shell">
+    <div class="card-banner">
+      <div class="brand-pill">ALARMLOCK LTD</div>
+      <div class="brand-sub">Auckland Security &amp; Locksmiths &bull; 25+ Years</div>
     </div>
-    <div class="avatar-wrap"><div class="avatar" id="cInit">MG</div></div>
-    <div class="id">
-      <h1 id="cName">Mel Garcia</h1>
-      <span class="role" id="cRole">Director &amp; Locksmith</span>
-      <p>Locks &bull; Keys &bull; Digital Locks &bull; Automotive Keys &bull; Gate Automation &bull; Alarms &amp; CCTV</p>
+    <div class="avatar-wrap"><div class="avatar-circle">MG</div></div>
+    <div class="identity">
+      <h1>Mel Garcia</h1>
+      <span class="role-badge">Director &amp; Locksmith</span>
+      <p>Digital Locks &bull; Residential &amp; Commercial Locks &bull; Master Keying &bull; Automotive Keys &bull; Gate Automation</p>
     </div>
-    <div class="ctas">
-      <button type="button" class="btn-save" id="saveVcfBtn">&#128190; Save Contact (.vcf)</button>
+    <div class="cta-section">
+      <button type="button" class="btn-save" id="saveVcardBtn">Save Contact (.vcf)</button>
       <button type="button" class="btn-qr" id="toggleQrBtn">QR</button>
     </div>
-    <div class="qr-box" id="qrBox">
-      <strong style="font-size:0.88rem; color:var(--navy);">Scan to Open Calling Card</strong>
-      <img id="qrImg" alt="Calling Card QR Code" />
-      <div id="qrUrl" style="font-size:0.72rem; color:var(--muted); word-break:break-all; margin-bottom:8px;"></div>
-      <button type="button" id="copyUrlBtn" class="mini" style="width:100%;">Copy Link for NFC Card</button>
+    <div class="qr-drawer" id="qrDrawer">
+      <strong style="font-size:0.9rem;color:var(--navy);display:block;">Scan to Open Calling Card</strong>
+      <div class="qr-frame"><svg width="240" height="240" preserveAspectRatio="xMinYMin meet" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="240" height="240"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-240)" style="clip-path: url(#clip)">
+		<g transform=" matrix(2.38125,0,0,2.38125,12,12)">
+			<g transform="">
+				<rect x="0" y="0" width="90.70866141732284" height="90.70866141732284" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: none; fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="78.4507341987657" width="17.161098105979995" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="78.4507341987657" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="78.4507341987657" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="78.4507341987657" width="4.903170887422853" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="78.4507341987657" width="17.16109810597999" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="75.99914875505428" width="2.451585443711428" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="75.99914875505428" width="2.4515854437114264" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="34.32219621195999" y="75.99914875505428" width="4.90317088742286" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="75.99914875505428" width="4.90317088742286" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="75.99914875505428" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="75.99914875505428" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="73.54756331134286" width="2.451585443711428" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="73.54756331134286" width="7.354756331134286" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="73.54756331134286" width="2.4515854437114264" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="73.54756331134286" width="4.903170887422853" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="73.54756331134286" width="4.903170887422853" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="73.54756331134286" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="73.54756331134286" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="73.54756331134286" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="73.54756331134286" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="73.54756331134286" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="73.54756331134286" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="71.09597786763142" width="2.451585443711428" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="71.09597786763142" width="7.354756331134286" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="71.09597786763142" width="2.4515854437114264" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="71.09597786763142" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="71.09597786763142" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="71.09597786763142" width="9.806341774845713" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="71.09597786763142" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="71.09597786763142" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="71.09597786763142" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="68.64439242391998" width="2.451585443711428" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="68.64439242391998" width="7.354756331134286" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="68.64439242391998" width="2.4515854437114264" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="68.64439242391998" width="4.903170887422853" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="68.64439242391998" width="12.257927218557143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="68.64439242391998" width="9.806341774845713" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="68.64439242391998" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="68.64439242391998" width="7.354756331134283" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="68.64439242391998" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="66.19280698020856" width="2.451585443711428" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="66.19280698020856" width="2.4515854437114264" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="66.19280698020856" width="4.903170887422853" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="66.19280698020856" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="66.19280698020856" width="12.257927218557143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="66.19280698020856" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="66.19280698020856" width="2.451585443711423" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="63.741221536497136" width="17.161098105979995" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="34.32219621195999" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="39.22536709938285" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="63.741221536497136" width="2.45158544371143" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="63.741221536497136" width="17.16109810597999" height="2.451585443711423" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="61.289636092785706" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="61.289636092785706" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="61.289636092785706" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="61.289636092785706" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="61.289636092785706" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="58.838050649074276" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="58.838050649074276" width="12.257927218557139" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="58.838050649074276" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="58.838050649074276" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="58.838050649074276" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="58.838050649074276" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="58.838050649074276" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="58.838050649074276" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="19.612683549691425" y="56.38646520536285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="56.38646520536285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="34.32219621195999" y="56.38646520536285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="56.38646520536285" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="56.38646520536285" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="61.289636092785706" y="56.38646520536285" width="9.806341774845713" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="56.38646520536285" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="53.93487976165142" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="19.612683549691425" y="53.93487976165142" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="53.93487976165142" width="7.354756331134286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="53.93487976165142" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="53.93487976165142" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="53.93487976165142" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="51.48329431793999" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="51.48329431793999" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="51.48329431793999" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="51.48329431793999" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="51.48329431793999" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="51.48329431793999" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="51.48329431793999" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="75.99914875505428" y="51.48329431793999" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="49.03170887422856" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="17.161098105979995" y="49.03170887422856" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="49.03170887422856" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="39.22536709938285" y="49.03170887422856" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="49.03170887422856" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="49.03170887422856" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="66.19280698020856" y="49.03170887422856" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="71.09597786763142" y="49.03170887422856" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="46.58012343051713" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="19.612683549691425" y="46.58012343051713" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="26.967439880825708" y="46.58012343051713" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="46.58012343051713" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="46.58012343051713" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="46.58012343051713" width="17.16109810597999" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="46.58012343051713" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="44.12853798680571" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="22.064268993402855" y="44.12853798680571" width="17.161098105979995" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="44.12853798680571" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="44.12853798680571" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="44.12853798680571" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="44.12853798680571" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="41.67695254309428" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="19.612683549691425" y="41.67695254309428" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="41.67695254309428" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="41.67695254309428" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="41.67695254309428" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="61.289636092785706" y="41.67695254309428" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="41.67695254309428" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="75.99914875505428" y="41.67695254309428" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="12.25792721855714" y="39.22536709938285" width="9.806341774845714" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="39.22536709938285" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="39.22536709938285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="39.22536709938285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="39.22536709938285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="71.09597786763142" y="39.22536709938285" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="36.77378165567143" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="17.161098105979995" y="36.77378165567143" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="36.77378165567143" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="36.77378165567143" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="36.77378165567143" width="14.709512662268573" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="73.54756331134284" y="36.77378165567143" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="78.4507341987657" y="36.77378165567143" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="34.32219621196" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="34.32219621196" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="34.32219621196" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="34.32219621196" width="9.806341774845713" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="34.32219621196" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="34.32219621196" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="73.54756331134284" y="34.32219621196" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="31.870610768248568" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="31.870610768248568" width="7.354756331134286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="26.967439880825708" y="31.870610768248568" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="31.870610768248568" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="31.870610768248568" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="31.870610768248568" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="75.99914875505428" y="31.870610768248568" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="29.419025324537138" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="29.419025324537138" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="19.612683549691425" y="29.419025324537138" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="29.419025324537138" width="4.903170887422856" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="29.419025324537138" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="29.419025324537138" width="14.709512662268573" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="73.54756331134284" y="29.419025324537138" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="26.967439880825708" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="34.32219621195999" y="26.967439880825708" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="26.967439880825708" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="26.967439880825708" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="26.967439880825708" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="26.967439880825708" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="26.967439880825708" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="24.515854437114285" width="17.161098105979995" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="24.515854437114285" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="24.515854437114285" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="24.515854437114285" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="24.515854437114285" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="24.515854437114285" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="22.064268993402862" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="22.064268993402862" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="22.064268993402862" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="39.22536709938285" y="22.064268993402862" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="22.064268993402862" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="22.064268993402862" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="22.064268993402862" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="22.064268993402862" width="2.451585443711423" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="19.612683549691425" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="19.612683549691425" width="7.354756331134286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="19.612683549691425" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="19.612683549691425" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="44.12853798680571" y="19.612683549691425" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="19.612683549691425" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="73.54756331134284" y="19.612683549691425" width="4.90317088742286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="17.161098105980003" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="17.161098105980003" width="7.354756331134286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="17.161098105980003" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="17.161098105980003" width="4.903170887422853" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="17.161098105980003" width="7.354756331134283" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="49.03170887422856" y="17.161098105980003" width="12.257927218557143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="71.09597786763142" y="17.161098105980003" width="9.806341774845706" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="14.709512662268565" width="2.451585443711428" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="14.709512662268569" y="14.709512662268565" width="7.354756331134286" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="14.709512662268565" width="2.4515854437114264" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="14.709512662268565" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="34.32219621195999" y="14.709512662268565" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="39.22536709938285" y="14.709512662268565" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="46.58012343051713" y="14.709512662268565" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="14.709512662268565" width="2.45158544371143" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="14.709512662268565" width="19.612683549691425" height="2.45158544371143" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="12.257927218557143" width="2.451585443711428" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="24.51585443711428" y="12.257927218557143" width="2.4515854437114264" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="31.870610768248568" y="12.257927218557143" width="7.354756331134283" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="41.67695254309428" y="12.257927218557143" width="7.354756331134283" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="53.934879761651416" y="12.257927218557143" width="2.45158544371143" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="58.838050649074276" y="12.257927218557143" width="4.90317088742286" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="66.19280698020856" y="12.257927218557143" width="7.354756331134283" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="75.99914875505428" y="12.257927218557143" width="2.451585443711423" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="9.806341774845713" y="9.80634177484572" width="17.161098105979995" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="29.419025324537138" y="9.80634177484572" width="2.45158544371143" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="36.77378165567142" y="9.80634177484572" width="9.806341774845713" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="51.48329431793999" y="9.80634177484572" width="2.45158544371143" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="56.386465205362846" y="9.80634177484572" width="2.45158544371143" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="63.741221536497136" y="9.80634177484572" width="2.451585443711423" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="68.64439242391998" y="9.80634177484572" width="2.451585443711423" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+				<rect x="73.54756331134284" y="9.80634177484572" width="2.451585443711423" height="2.451585443711428" style="stroke: none; stroke-linecap: butt; stroke-width: 0; fill: rgb(4%,7%,14%); fill-rule: evenodd;"/>
+			</g>
+		</g>
+	</g>
+</svg></div>
+      <div class="qr-url" id="qrUrlText">https://alarmlock.co.nz/card.html</div>
+      <button type="button" id="copyCardLinkBtn" class="mini" style="width:100%;border-color:var(--red);color:var(--red);">Copy Card Link for NFC</button>
     </div>
-    <div class="list">
-      <a href="tel:+6421946115" class="row" id="mobRow"><div class="ico">&#128241;</div><div><small>Direct Mobile</small><strong id="mobText">021 946 115</strong></div></a>
-      <a href="tel:0800420420" class="row" id="freeRow"><div class="ico">&#9742;</div><div><small>Freephone</small><strong id="freeText">0800 420 420</strong></div></a>
-      <a href="tel:092996007" class="row" id="landRow"><div class="ico">&#127970;</div><div><small>Office Landline</small><strong id="landText">09 299 6007</strong></div></a>
-      <a href="mailto:info@alarmlock.co.nz" class="row" id="emailRow"><div class="ico">&#9993;</div><div><small>Email</small><strong id="emailText">info@alarmlock.co.nz</strong></div></a>
-      <a href="https://maps.google.com/?q=Unit+3,+19+Ormiston+Road,+East+Tamaki,+Auckland+2019" target="_blank" rel="noopener" class="row"><div class="ico">&#128205;</div><div><small>Workshop (Mon&ndash;Fri By Appt)</small><strong style="font-size:0.88rem;">Unit 3, 19 Ormiston Rd, East Tamaki 2019</strong></div></a>
+    <div class="contact-list">
+      <a href="tel:+6421946115" class="row">
+        <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div><small>Direct Mobile</small><strong>021 946 115</strong></div>
+      </a>
+      <a href="tel:0800420420" class="row">
+        <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><small>Freephone</small><strong>0800 420 420</strong></div>
+      </a>
+      <a href="mailto:info@alarmlock.co.nz" class="row">
+        <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><small>Email</small><strong>info@alarmlock.co.nz</strong></div>
+      </a>
+      <a href="https://maps.google.com/?q=Unit+3,+19+Ormiston+Road,+East+Tamaki,+Auckland+2016" target="_blank" rel="noopener" class="row">
+        <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><small>Workshop (Mon&ndash;Fri By Appt)</small><strong style="font-size:0.9rem;">Unit 3, 19 Ormiston Rd, East Tamaki</strong></div>
+      </a>
       <div class="pair">
-        <a href="sms:+6421946115" id="smsBtn" class="mini">Send SMS</a>
-        <a href="index.html" class="mini">Visit Website</a>
+        <a href="sms:+6421946115" class="mini">Text / SMS</a>
+        <a href="https://alarmlock.co.nz" class="mini">Visit Website</a>
       </div>
     </div>
-    <div class="foot">AlarmLock Security Services Ltd &bull; NZBN 9429041774168<br><a href="products.html">Browse Security Products</a> &bull; <a href="print-a4-max.html">Print Station</a></div>
+    <div class="foot">AlarmLock Ltd &bull; <a href="products.html">Browse Products</a></div>
   </main>
-
   <script>
     const CARD_PROFILE = {
       firstName: "Mel",
       lastName: "Garcia",
+      fullName: "Mel Garcia",
       position: "Director & Locksmith",
-      company: "AlarmLock Security Services Limited",
-      mobileDisplay: "021 946 115",
+      company: "AlarmLock Ltd",
       mobileIntl: "+6421946115",
       freephone: "0800 420 420",
-      landline: "09 299 6007",
       email: "info@alarmlock.co.nz",
       street: "Unit 3, 19 Ormiston Road",
       suburb: "East Tamaki",
       city: "Auckland",
-      postcode: "2019",
+      postcode: "2016",
       country: "New Zealand",
-      website: "https://alarmlock.co.nz"
+      website: "https://alarmlock.co.nz",
+      cardUrl: "https://alarmlock.co.nz/card.html"
     };
-    const fullName = CARD_PROFILE.firstName + " " + CARD_PROFILE.lastName;
-    document.getElementById("cName").textContent = fullName;
-    document.getElementById("cRole").textContent = CARD_PROFILE.position;
-    document.getElementById("cInit").textContent = (CARD_PROFILE.firstName[0] || "") + (CARD_PROFILE.lastName[0] || "");
-    document.getElementById("mobText").textContent = CARD_PROFILE.mobileDisplay;
-    document.getElementById("mobRow").href = "tel:" + CARD_PROFILE.mobileIntl;
-    document.getElementById("smsBtn").href = "sms:" + CARD_PROFILE.mobileIntl;
-    document.getElementById("freeText").textContent = CARD_PROFILE.freephone;
-    document.getElementById("freeRow").href = "tel:" + CARD_PROFILE.freephone.replace(/\s+/g, "");
-    document.getElementById("landText").textContent = CARD_PROFILE.landline;
-    document.getElementById("landRow").href = "tel:" + CARD_PROFILE.landline.replace(/\s+/g, "");
-    document.getElementById("emailText").textContent = CARD_PROFILE.email;
-    document.getElementById("emailRow").href = "mailto:" + CARD_PROFILE.email;
-
-    document.getElementById("saveVcfBtn").addEventListener("click", () => {
+    document.getElementById("saveVcardBtn").addEventListener("click", () => {
       const vcf = [
         "BEGIN:VCARD", "VERSION:3.0",
         `N:${CARD_PROFILE.lastName};${CARD_PROFILE.firstName};;;`,
-        `FN:${fullName}`,
+        `FN:${CARD_PROFILE.fullName}`,
         `ORG:${CARD_PROFILE.company}`,
         `TITLE:${CARD_PROFILE.position}`,
         `TEL;TYPE=CELL,VOICE:${CARD_PROFILE.mobileIntl}`,
         `TEL;TYPE=WORK,VOICE:${CARD_PROFILE.freephone}`,
-        `TEL;TYPE=WORK:${CARD_PROFILE.landline}`,
         `EMAIL;TYPE=PREF,INTERNET:${CARD_PROFILE.email}`,
         `ADR;TYPE=WORK:;;${CARD_PROFILE.street};${CARD_PROFILE.suburb};${CARD_PROFILE.city};${CARD_PROFILE.postcode};${CARD_PROFILE.country}`,
         `URL:${CARD_PROFILE.website}`,
+        "NOTE:AlarmLock Ltd - Auckland Security & Locksmiths",
         "END:VCARD"
       ].join("\r\n");
       const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${CARD_PROFILE.firstName}_${CARD_PROFILE.lastName}_AlarmLock.vcf`;
-      document.body.appendChild(a); a.click(); a.remove();
+      a.href = url;
+      a.download = "Mel_Garcia_AlarmLock.vcf";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
     });
-
-    const cardUrl = window.location.href.startsWith("http") ? window.location.href : "https://alarmlock.co.nz/card.html";
-    document.getElementById("qrUrl").textContent = cardUrl;
-    const qrImg = document.getElementById("qrImg");
-    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0B1426&bgcolor=FFFFFF&data=" + encodeURIComponent(cardUrl);
-    qrImg.onerror = () => { qrImg.alt = "Online QR preview unavailable offline — scan hosted URL"; };
-    document.getElementById("toggleQrBtn").addEventListener("click", () => document.getElementById("qrBox").classList.toggle("open"));
-    document.getElementById("copyUrlBtn").addEventListener("click", function () {
-      navigator.clipboard.writeText(cardUrl);
-      this.textContent = "Link Copied ✓";
-      setTimeout(() => { this.textContent = "Copy Link for NFC Card"; }, 1800);
+    document.getElementById("toggleQrBtn").addEventListener("click", () => {
+      document.getElementById("qrDrawer").classList.toggle("open");
+    });
+    const liveUrl = window.location.href.startsWith("http") ? window.location.href : CARD_PROFILE.cardUrl;
+    document.getElementById("qrUrlText").textContent = liveUrl;
+    document.getElementById("copyCardLinkBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(liveUrl);
+      const b = document.getElementById("copyCardLinkBtn");
+      b.textContent = "Link Copied ✓";
+      setTimeout(() => { b.textContent = "Copy Card Link for NFC"; }, 1800);
     });
   </script>
 </body>

@@ -1,37 +1,32 @@
-# AlarmLock New Zealand — v20 Website, Storefront & Print Suite
+# AlarmLock Ltd (alarmlock.co.nz) — Clean Release Package v21
 
-Responsive **Red (`#D91E2A`), White (`#FFFFFF`), and Deep Navy-Slate (`#0B1426`)** static website package for **AlarmLock Security Services Limited** (NZBN: `9429041774168`).
+Clean, supplier-free static website, hidden QR/NFC digital calling card, print-ready marketing suite, and branded backgrounds built for **AlarmLock Ltd** (East Tamaki, Auckland).
 
-White-label trade catalogue — zero third-party wholesale supplier branding is included anywhere in this package.
+## Theme & Structure
+- **Palette:** Red (`#D91E2A`) & White (`#FFFFFF`) upper sections, Deep Navy-Slate (`#0B1426`) lower bands & footer.
+- **Public Pages:** `index.html` (simplified `0800 420 420` CTA, NZ brands, Yale 3109 spotlight), `products.html` (18 items across 7 filterable categories + cart drawer), `about.html` (Workshop & Mobile Van visual, PSPLA & NZ Certificate in Electronic Security Level 4, interactive security checklist, Google Reviews), `contact.html` (map + booking form), `404.html`.
+- **Interactive Assistant:** `locky-bot.js` adds the floating **Locky** cartoon security assistant across all public pages (automatically omitted from hidden card/print pages).
+- **Hidden Pages (`noindex, nofollow`, zero public links, excluded from `sitemap.xml` & `robots.txt`):**
+  - `card.html` — Digital calling card for **Mel Garcia — Director & Locksmith** with one-tap `.vcf` download, direct links, and embedded offline QR code.
+  - `print-card.html` — **8.6 cm × 5.4 cm** (10-up A4) front & back print station with cut marks toggle.
+- **Print Suite (`print/`):**
+  - `AlarmLock-A4-Flyer.pdf` & `a4-flyer.html`
+  - `AlarmLock-Business-Cards-A4.pdf` (2-page 10-up A4, exact 8.6 cm × 5.4 cm)
+  - `AlarmLock-Battery-Service-Stickers.pdf` & `battery-stickers.html` (24-up A4)
+- **Branded Backgrounds (`backgrounds/`):**
+  - `alarmlock-desktop-1920x1080.png`
+  - `alarmlock-webcam-1920x1080.png`
 
-## What's New in v20
-- **Authentic AlarmLock Logo (`assets/alarmlock-logo.png`):** Crisp trimmed/upscaled original *AlarmLock Total Security* logo wired across every webpage, calling card, A4 flyer, A4 Max Print Station, and battery service stickers.
-- **8 Real Studio-Cleaned Product Photos (`assets/images/`):**
-  - **Alarms:** `alarm-dsc.png`, `alarm-paradox.png`, `alarm-arrowhead.png`, `alarm-risco.png`
-  - **CCTV:** `cctv-provision-2cam.png`, `cctv-hikvision-turret.png`
-  - **Gate Automation:** `gate-bft-deimos.png`, `gate-hikvision-motor.jpg`
-- **19-Product Storefront (`products-data.js`):** Added **Arrowhead (AAP) Elite Alarm**, **RISCO Touchscreen Alarm**, **Hikvision IP Turret CCTV**, **BFT Deimos Ultra Sliding Gate Motor**, and **Hikvision Automatic Sliding Gate Motor** (all POA).
-- **Studio Photo Card Styling (`style.css` & `script.js`):** Real photo products render on clean white studio frames (`object-fit: contain`) across catalogue cards, quick-view modals, and cart thumbnails — zero cropping!
-- **Trusted Security Brands Strip (`index.html`):** Yale, Lockwood, DSC, Paradox, Arrowhead, RISCO, Provision-ISR, Hikvision, Uniview, and BFT.
-- **Dynamic JB Electronics Routing & Locky v20:** Checkout drawer detects all alarm & CCTV categories automatically and directs quotes to Jesse Brillo (`027 4977 208` / `jbelectronics@outlook.co.nz`). Locky answers Arrowhead, RISCO, Hikvision, and BFT queries.
-- **About & Qualifications (`about.html`):** Added **NZ Certificate in Electronic Security (Level 4)** row alongside NZBN & PSPLA verification link.
-- **Print Overflow Fix (`print-a4-max.html`):** Adjusted A4 top/bottom padding and row gap (`6mm` + `2.5mm` → `292mm` total height) so all **10 × `86mm × 54mm` cards** fit cleanly on one A4 page with zero blank overflow pages.
+## Deploying to GitHub Pages + GoDaddy
+1. Upload the contents of this folder to the root of your GitHub repository (`main` branch).
+2. In **Settings → Pages**, select **Deploy from a branch** → `main` / `/ (root)`.
+3. Confirm `CNAME` contains `alarmlock.co.nz` (already included).
+4. In **GoDaddy DNS** for `alarmlock.co.nz`, configure GitHub Pages `A` records (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`) and `www` `CNAME` pointing to `<your-github-username>.github.io`.
+5. Wait for DNS propagation, then enable **Enforce HTTPS** in GitHub Pages settings.
 
-## Included Files
-- `index.html`, `products.html`, `about.html`, `contact.html` — Core public website pages
-- `card.html` — Hidden digital NFC/QR calling card (`noindex, nofollow`, unlinked from public nav) with `.vcf` save button & QR code
-- `print-a4-max.html` — A4 Max Print Station (`86mm × 54mm` cards front/back + 2× A5 mini flyers)
-- `flyer.html` — Print-ready A4 promotional flyer
-- `battery-stickers.html` — Editable A4 alarm battery service sticker sheet (12, 18, or 24/sheet)
-- `style.css`, `script.js`, `security-bot.js`, `products-data.js` — Shared storefront styles, cart/modal/filter engine, Locky chatbot & product catalogue
-- `assets/alarmlock-logo.png` (+ backup `alarmlock-logo.svg`), `assets/locky-mascot.svg`, `assets/images/*` — Visual & photo assets
+## NFC Card Setup (NTAG215)
+Write `https://alarmlock.co.nz/card.html` to your NTAG215 PVC card using NFC Tools (iOS/Android).
 
-## Setup Checklist Before Going Live
-1. **PSPLA Licence Number:** Open `about.html` and replace `#psplaLicenceDisplay` (`Verify via Ministry of Justice Register`) with AlarmLock's verified PSPLA licence number.
-2. **NZ Certificate Level 4:** Confirm certificate holder details before publishing the qualification badge on `about.html`.
-3. **Calling Card Profile:** Confirm name/title (`Mel Garcia — Director & Locksmith` or `Molino Garcia — Locksmith`) and direct mobile (`021 946 115`) in `card.html` and `print-a4-max.html`.
-4. **Optional Photo Upgrades:**
-   - Replace `assets/images/alarm-risco.png` if you obtain a higher-resolution RISCO touchscreen photo (source image was `210×240`).
-   - Replace `assets/images/about-workshop.svg` with a real photo of your AlarmLock van / East Tamaki workshop anytime using the same filename or updating the `<img>` tag in `about.html`.
-5. **GitHub Pages Deployment:** Upload the contents of `alarmlock-nz-v20/` to your repository root (e.g. `alarmlock.co.nz` custom domain on GoDaddy) and enable **Settings → Pages → Deploy from branch (`main` / `/root`)**.
-6. **NFC Card Programming:** Write `https://alarmlock.co.nz/card.html` to your NTAG215 NFC card.
+## Quick Customisations
+- **PSPLA Licence Number:** Update the compliance card comment inside `about.html` (and footer badge) once the licence number is ready for public display.
+- **Swapping in Camera Photos:** The bundled `images/*.png` files are crisp studio-style vector/rendered illustrations (no stock photography was included). Replace any file in `images/` keeping the exact same filename to drop in real workshop or product photos with zero code edits.

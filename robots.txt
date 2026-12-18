@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /card.html
+Disallow: /print-card.html
+Disallow: /print/
+Disallow: /backgrounds/
+Sitemap: https://alarmlock.co.nz/sitemap.xml

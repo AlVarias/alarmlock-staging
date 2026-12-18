@@ -1,14 +1,11 @@
-// AlarmLock NZ v20 — White-Label Trade-Grade Security Product Catalogue
-// Note: Intrusion alarm, CCTV, and specialist gate systems are supplied as tailored quotes (POA).
-
+// AlarmLock New Zealand — Product Catalogue (Clean Trade-Brand Edition)
 const ALARMLOCK_PRODUCTS = [
   {
     id: "yale-3109",
     name: "Yale 3109 Digital Mortice Door Lock",
     category: "digital",
     categoryLabel: "Digital Locks",
-    image: "assets/images/yale-3109.svg",
-    isPhoto: false,
+    image: "images/yale-3109.png",
     price: 549.00,
     installPrice: 220.00,
     badge: "Best Seller",
@@ -25,8 +22,7 @@ const ALARMLOCK_PRODUCTS = [
     name: "Smart Touchpad Digital Deadbolt",
     category: "digital",
     categoryLabel: "Digital Locks",
-    image: "assets/images/smart-deadbolt.svg",
-    isPhoto: false,
+    image: "images/smart-deadbolt.png",
     price: 389.00,
     installPrice: 165.00,
     badge: "Keyless Entry",
@@ -43,11 +39,10 @@ const ALARMLOCK_PRODUCTS = [
     name: "Heavy-Duty Commercial Push-Button Code Lock",
     category: "digital",
     categoryLabel: "Digital Locks",
-    image: "assets/images/keypad-lock.svg",
-    isPhoto: false,
+    image: "images/keypad-lock.png",
     price: 325.00,
     installPrice: 180.00,
-    badge: "Commercial Grade",
+    badge: "No Batteries",
     shortDesc: "Mechanical non-battery digital code lock built for high-traffic office doors, storerooms, and staff entrances.",
     specs: [
       "100% mechanical operation — zero batteries required",
@@ -57,31 +52,11 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
-    id: "lockwood-001",
-    name: "Lockwood 001 Double Cylinder Deadlatch",
-    category: "locks",
-    categoryLabel: "Mechanical Locks",
-    image: "assets/images/lockwood-001.svg",
-    isPhoto: false,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Lockwood Classic",
-    shortDesc: "Iconic high-security rim deadlatch offering double-cylinder locking protection for residential entrance doors.",
-    specs: [
-      "Cut-resistant stainless steel latch bolt",
-      "Safety Release™ helps prevent accidental lockouts",
-      "Compatible with standard timber & hinged entry doors",
-      "Keyed alike option available — contact for pricing"
-    ]
-  },
-  {
     id: "deadbolt-set",
     name: "High-Security Double Cylinder Deadbolt",
     category: "locks",
-    categoryLabel: "Mechanical Locks",
-    image: "assets/images/deadbolt-set.svg",
-    isPhoto: false,
+    categoryLabel: "Door Knobs & Locks",
+    image: "images/deadbolt-set.png",
     price: 115.00,
     installPrice: 120.00,
     badge: "Insurance Spec",
@@ -94,21 +69,156 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
+    id: "door-lever-handle",
+    name: "Architectural Entrance Lever Handle Set",
+    category: "locks",
+    categoryLabel: "Door Knobs & Locks",
+    image: "images/door-lever-handle.png",
+    price: 129.00,
+    installPrice: 110.00,
+    badge: "Popular Upgrade",
+    shortDesc: "Modern front-door lever handle set on heavy-duty backplate or rosette with Euro cylinder compatibility.",
+    specs: [
+      "Available in Matte Black, Satin Nickel, or Brushed Stainless",
+      "Solid brass & zinc alloy internal latch mechanism",
+      "Matches standard New Zealand residential entrance doors",
+      "Can be keyed alike with existing locks on site"
+    ]
+  },
+  {
+    id: "door-knob-set",
+    name: "Keyed Entrance & Privacy Door Knob Set",
+    category: "locks",
+    categoryLabel: "Door Knobs & Locks",
+    image: "images/door-knob-set.png",
+    price: 69.00,
+    installPrice: 85.00,
+    badge: "In Stock",
+    shortDesc: "Classic spherical door knobs for front doors, interior bedrooms, and bathrooms in stainless or antique brass.",
+    specs: [
+      "Keyed entrance, privacy, or passage functions available",
+      "Adjustable 60mm / 70mm backset latch included",
+      "Durable corrosion-resistant NZ coastal finishes",
+      "Ideal for fast home refreshes and rental turnovers"
+    ]
+  },
+  {
     id: "master-cylinder",
     name: "Restricted Master Key Euro Cylinder",
     category: "locks",
-    categoryLabel: "Mechanical Locks",
-    image: "assets/images/master-cylinder.svg",
-    isPhoto: false,
+    categoryLabel: "Door Knobs & Locks",
+    image: "images/master-cylinder.png",
     price: 145.00,
     installPrice: 85.00,
     badge: "Restricted Key",
-    shortDesc: "High-security restricted profile cylinder preventing unauthorized key duplication for commercial & rental properties.",
+    shortDesc: "High-security restricted profile cylinder preventing unauthorised key duplication for commercial & rental sites.",
     specs: [
-      "Legally protected key profile — copies require authorized signature",
+      "Protected key profile — copies require authorised signature",
       "Custom master key hierarchy design available",
       "Anti-pick and anti-bump precision pin tumblers",
       "Supplied with 2 restricted keys per cylinder"
+    ]
+  },
+  {
+    id: "patio-window-bolt",
+    name: "Keyed Sliding Door Patio Bolt & Window Stay",
+    category: "locks",
+    categoryLabel: "Door Knobs & Locks",
+    image: "images/patio-window-bolt.png",
+    price: 54.00,
+    installPrice: 75.00,
+    badge: "Insurance Ready",
+    shortDesc: "Heavy-duty key-operated deadbolt for aluminium ranch sliders and ground-floor window frames.",
+    specs: [
+      "Hardened steel concealed locking bolt",
+      "Push-to-lock button with key-release security",
+      "Can be keyed alike across multiple doors and windows",
+      "Available in Black, White, and Silver powder coat"
+    ]
+  },
+  {
+    id: "dsc-alarm-kit",
+    name: "DSC PowerSeries Neo Hybrid Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarm Systems",
+    image: "images/dsc-alarm-kit.png",
+    price: 895.00,
+    installPrice: 480.00,
+    badge: "Trade Favourite",
+    shortDesc: "Reliable hardwired & wireless DSC Neo intrusion alarm kit ideal for NZ homes, offices, and warehouses.",
+    specs: [
+      "Expandable HS2016 hybrid panel with LCD backlit keypad",
+      "Supports hardwired & encrypted wireless sensors",
+      "Pet-immune motion detectors & indoor/outdoor sirens included",
+      "Enquire via AlarmLock or Jesse (JB Electronics) on 027 4977 208"
+    ]
+  },
+  {
+    id: "paradox-alarm-kit",
+    name: "Paradox Spectra / Magellan Wireless Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarm Systems",
+    image: "images/paradox-alarm-kit.png",
+    price: 945.00,
+    installPrice: 460.00,
+    badge: "App Ready",
+    shortDesc: "Modern Paradox security panel with Stay/Sleep/Away arming, touchscreen option, and pet-friendly detectors.",
+    specs: [
+      "Fast Stay & Away one-touch arming for busy households",
+      "Compatible with Paradox touchscreen & LCD keypads",
+      "Optional IP/4G communicator for smartphone alerts",
+      "Installation & servicing routed via JB Electronics (027 4977 208)"
+    ]
+  },
+  {
+    id: "arrowhead-alarm-kit",
+    name: "Arrowhead Elite NZ-Built Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarm Systems",
+    image: "images/arrowhead-alarm-kit.png",
+    price: 790.00,
+    installPrice: 450.00,
+    badge: "NZ Built",
+    shortDesc: "Dependable New Zealand-engineered intruder alarm kit backed by straightforward keypad control.",
+    specs: [
+      "Designed specifically for New Zealand residential conditions",
+      "Simple LED/LCD keypad with clear zone status",
+      "Expandable for garages, sheds, and roller doors",
+      "Professional installation available across Greater Auckland"
+    ]
+  },
+  {
+    id: "provision-cctv-kit",
+    name: "Provision-ISR 4-Camera 4K PoE NVR CCTV Kit",
+    category: "cctv",
+    categoryLabel: "CCTV Cameras",
+    image: "images/provision-cctv-kit.png",
+    price: 1290.00,
+    installPrice: 680.00,
+    badge: "4K PoE Kit",
+    shortDesc: "Complete 4-camera Provision-ISR IP security package with network recorder, night vision, and mobile viewing.",
+    specs: [
+      "4× IP67 weatherproof 4K cameras (turret or bullet options)",
+      "4/8-channel PoE NVR with surveillance-grade hard drive",
+      "Free smartphone app live view & smart motion playback",
+      "Alarm & camera division enquiries: Jesse on 027 4977 208"
+    ]
+  },
+  {
+    id: "hikvision-dome-cam",
+    name: "Hikvision 4K Full-Colour Night Turret Camera",
+    category: "cctv",
+    categoryLabel: "CCTV Cameras",
+    image: "images/hikvision-dome-cam.png",
+    price: 349.00,
+    installPrice: 220.00,
+    badge: "Colour Night",
+    shortDesc: "Add-on or standalone 4K weatherproof turret camera capturing sharp colour detail after dark.",
+    specs: [
+      "Ultra-low-light full-colour night imaging",
+      "IP67 metal housing built for Auckland coastal weather",
+      "Human/vehicle smart detection reduces false alerts",
+      "Integrates with compatible PoE NVR recorders"
     ]
   },
   {
@@ -116,17 +226,16 @@ const ALARMLOCK_PRODUCTS = [
     name: "Automotive Transponder & Remote Car Key",
     category: "automotive",
     categoryLabel: "Automotive Keys",
-    image: "assets/images/transponder-key.svg",
-    isPhoto: false,
+    image: "images/transponder-key.png",
     price: 185.00,
     installPrice: 0,
     badge: "Cut & Coded",
     shortDesc: "Replacement or spare transponder chip car key cut to code and programmed to your vehicle immobiliser.",
     specs: [
-      "Precision laser or edge-cut blade using latest key machines",
+      "Precision laser or edge-cut blade on latest key machines",
       "Includes immobiliser transponder chip programming",
       "Covers most Japanese, European, and Australasian vehicles",
-      "Please include vehicle Make, Model & Year at checkout"
+      "Include vehicle Make, Model & Year in checkout notes"
     ]
   },
   {
@@ -134,16 +243,15 @@ const ALARMLOCK_PRODUCTS = [
     name: "Garage Door & Automatic Gate Remote",
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
-    image: "assets/images/gate-remote.svg",
-    isPhoto: false,
+    image: "images/gate-remote.png",
     price: 68.00,
     installPrice: 0,
     badge: "Ready to Code",
     shortDesc: "Genuine and compatible rolling-code replacement transmitters for major NZ garage door and gate openers.",
     specs: [
       "Compatible with Merlin, Dominator, B&D, ATA, Nice, BFT & FAAC",
-      "Includes fresh lithium battery pre-installed",
-      "Simple pairing instructions or in-store coding",
+      "Fresh lithium battery pre-installed and RF tested",
+      "Easy pairing guide or quick workshop coding",
       "Compact keyring design with protective slide cover"
     ]
   },
@@ -152,55 +260,16 @@ const ALARMLOCK_PRODUCTS = [
     name: "Lithium Remote & Car Key Battery Pack (2-Pack)",
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
-    image: "assets/images/remote-battery.svg",
-    isPhoto: false,
+    image: "images/remote-battery.png",
     price: 14.50,
     installPrice: 0,
     badge: "In Stock",
-    shortDesc: "High-capacity 3V CR2032 / CR2025 / CR2016 or 12V 27A / 23A lithium cells for car keys and gate remotes.",
+    shortDesc: "Long-life 3V CR2032 / CR2025 / CR2016 or 12V 27A / 23A lithium cells for car keys and gate remotes.",
     specs: [
-      "Long-life industrial-grade lithium cells",
-      "Specify battery code (e.g. CR2032, CR2025, 27A) in order notes",
-      "Free battery fitment & RF signal test at East Tamaki workshop",
+      "Industrial-grade lithium chemistry for reliable range",
+      "Specify cell code (CR2032, CR2025, 27A, etc.) in order notes",
+      "Free fitment & RF signal check at East Tamaki workshop",
       "Auckland-wide courier or workshop pickup"
-    ]
-  },
-  {
-    id: "gate-bft-deimos",
-    name: "BFT Deimos Ultra Sliding Gate Motor Kit",
-    category: "gates",
-    categoryLabel: "Gate Automation",
-    image: "assets/images/gate-bft-deimos.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Italian Trade Grade",
-    shortDesc: "Proven 24V residential & light-commercial sliding gate operator with rolling-code remote and keyed manual release.",
-    specs: [
-      "D-Track obstacle detection & smooth soft-start/stop operation",
-      "Front-facing control unit for easy setup & diagnostics",
-      "Keyed manual override lever for power outages",
-      "Tailored supply, rack & installation quote across Auckland"
-    ]
-  },
-  {
-    id: "gate-hikvision-motor",
-    name: "Hikvision Automatic Sliding Gate Motor",
-    category: "gates",
-    categoryLabel: "Gate Automation",
-    image: "assets/images/gate-hikvision-motor.jpg",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Smart Gate Access",
-    shortDesc: "Heavy-duty weather-sealed sliding gate motor designed for modern residential driveways and commercial entrances.",
-    specs: [
-      "Durable enclosed housing built for NZ coastal & rain exposure",
-      "Pairs cleanly with safety photocells, keypads & intercom access",
-      "Manual release override for power cuts",
-      "Site inspection & tailored pricing on request (POA)"
     ]
   },
   {
@@ -208,150 +277,33 @@ const ALARMLOCK_PRODUCTS = [
     name: "Automated Sliding Gate Motor Kit (600kg)",
     category: "gates",
     categoryLabel: "Gate Automation",
-    image: "assets/images/gate-motor.svg",
-    isPhoto: false,
+    image: "images/gate-motor.png",
     price: 890.00,
     installPrice: 450.00,
     badge: "Complete Kit",
-    shortDesc: "Reliable residential & light-commercial sliding gate motor kit with 2 remotes, safety photocells, and manual release key.",
+    shortDesc: "Residential & light-commercial sliding gate kit with 2 remotes, safety photocells, and manual release key.",
     specs: [
       "Rated for sliding gates up to 600kg",
-      "Soft-start & soft-stop motor control with auto-close timer",
+      "Soft-start & soft-stop control with auto-close timer",
       "Includes 2 wireless remotes & infrared safety beam sensors",
       "Keyed manual override clutch for power outages"
     ]
   },
   {
-    id: "dsc-neo-hs2016",
-    name: "DSC PowerSeries Neo HS2016 Alarm Kit",
-    category: "alarms",
-    categoryLabel: "Burglar Alarms",
-    image: "assets/images/alarm-dsc.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
+    id: "bft-gate-motor",
+    name: "BFT Heavy-Duty Sliding Gate Operator (24V)",
+    category: "gates",
+    categoryLabel: "Gate Automation",
+    image: "images/bft-gate-motor.png",
+    price: 1295.00,
+    installPrice: 520.00,
     badge: "Trade Grade",
-    shortDesc: "Hybrid wired & wireless PowerG intrusion alarm panel expandable for homes and commercial premises.",
+    shortDesc: "Italian-engineered 24V sliding gate operator designed for high-cycle driveways and commercial entrances.",
     specs: [
-      "6 on-board hardwired zones, expandable up to 16 zones",
-      "Supports long-range encrypted PowerG wireless sensors",
-      "Custom Stay/Away arming profiles (ideal for pets & garages)",
-      "Supply, installation & servicing via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "paradox-spectra-magellan",
-    name: "Paradox Spectra / Magellan Alarm Package",
-    category: "alarms",
-    categoryLabel: "Burglar Alarms",
-    image: "assets/images/alarm-paradox.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Trade Grade",
-    shortDesc: "Proven hardwired Spectra or wireless Magellan alarm systems tailored for NZ homes, offices, and warehouses.",
-    specs: [
-      "Expandable zone options with StayD instant protection",
-      "Smartphone app control options available with IP module",
-      "Pet-immune motion detectors & reed switches supported",
-      "Tailored quote & installation via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "arrowhead-aap-alarm",
-    name: "Arrowhead (AAP) Elite Alarm System",
-    category: "alarms",
-    categoryLabel: "Burglar Alarms",
-    image: "assets/images/alarm-arrowhead.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "NZ Favourite",
-    shortDesc: "New Zealand designed Arrowhead Alarm Products keypad & panel solution built for reliable home and commercial protection.",
-    specs: [
-      "Easy-read backlit LCD keypad with quick Arm, Stay & Bypass keys",
-      "Multi-area partitioning & flexible zone expansion",
-      "Remote app & monitoring options available",
-      "Supply, programming & servicing via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "risco-touch-alarm",
-    name: "RISCO Touchscreen Smart Alarm System",
-    category: "alarms",
-    categoryLabel: "Burglar Alarms",
-    image: "assets/images/alarm-risco.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Smart Hybrid",
-    shortDesc: "Modern wall-mounted touchscreen intrusion panel supporting hybrid wired/wireless zones and mobile app arming.",
-    specs: [
-      "Intuitive colour touchscreen interface for home or office",
-      "Multi-partition control with smart alerts & automation options",
-      "Supports indoor/outdoor detectors & pet-immune PIR sensors",
-      "Tailored quote & installation via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "provision-isr-4k",
-    name: "Provision-ISR 4K UHD CCTV NVR Kit",
-    category: "cctv",
-    categoryLabel: "CCTV Cameras",
-    image: "assets/images/cctv-provision-2cam.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "4K Surveillance",
-    shortDesc: "Commercial-grade Provision-ISR turret cameras paired with a dedicated NVR recorder and mobile remote viewing.",
-    specs: [
-      "Crystal-clear 4K UHD recording with Check Point embedded security",
-      "Weatherproof IP67 housings with crisp night vision",
-      "Dedicated local NVR storage — zero mandatory monthly cloud fees",
-      "Site assessment & quote via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "hikvision-turret-cctv",
-    name: "Hikvision IP Turret CCTV Camera Package",
-    category: "cctv",
-    categoryLabel: "CCTV Cameras",
-    image: "assets/images/cctv-hikvision-turret.png",
-    isPhoto: true,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "Pro CCTV",
-    shortDesc: "High-definition Hikvision turret camera & NVR surveillance package with smart motion alerts and low-light night vision.",
-    specs: [
-      "Compact weather-resistant turret dome housing for eaves & soffits",
-      "Crisp day & low-light IR/colour night recording",
-      "Instant mobile push alerts & playback via smartphone app",
-      "Custom 2, 4, 6, or 8+ camera quotes via JB Electronics (027 4977 208)"
-    ]
-  },
-  {
-    id: "uniview-4mp-ip",
-    name: "Uniview 4MP IP PoE Camera Package",
-    category: "cctv",
-    categoryLabel: "CCTV Cameras",
-    image: "assets/images/uniview-4mp-ip.svg",
-    isPhoto: false,
-    price: 0,
-    installPrice: 0,
-    isPOA: true,
-    badge: "IP Security",
-    shortDesc: "Reliable 4MP IP surveillance package featuring Ultra 265 compression, wide dynamic range, and mobile alerts.",
-    specs: [
-      "Sharp 4MP resolution with low-light IR night vision",
-      "Ultra 265 video compression saves hard drive space",
-      "Instant push notifications & playback via smartphone app",
-      "Custom 4, 6, or 8+ camera quotes via JB Electronics (027 4977 208)"
+      "24V DC smooth speed control with obstacle detection",
+      "Battery backup ready for uninterrupted operation",
+      "Supports keypad, intercom, and smartphone control add-ons",
+      "Installed and serviced across Auckland by AlarmLock"
     ]
   }
 ];
