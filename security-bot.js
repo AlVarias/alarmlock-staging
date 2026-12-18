@@ -1,173 +1,142 @@
-/* AlarmLock Security Facts & Assistant Bot */
+// AlarmLock Total Security NZ (v18) — "Locky" Interactive Security Chatbot
+// Rename the mascot or change its greeting easily via BOT_CONFIG below.
+
 (function () {
-  const SECURITY_KB = [
-    {
-      keywords: ["pspla", "licence", "license", "licensing", "certificate", "coa", "regulated", "legal", "law"],
-      title: "PSPLA Licensing & Compliance",
-      answer: "In New Zealand, private security work is regulated under the Private Security Personnel and Private Investigation Act and overseen by the Private Security Personnel Licensing Authority (PSPLA). Licensed operators and security personnel hold appropriate PSPLA licences or Certificates of Approval (COA) for their approved classes of work."
-    },
-    {
-      keywords: ["deadbolt", "deadbolts", "bolt", "door lock", "exterior door", "solid core", "strike"],
-      title: "Exterior Door Deadbolts & Strike Plates",
-      answer: "Exterior doors—especially solid-core front, back, and garage-entry doors—should be fitted with a quality deadbolt (ideally with a long bolt throw and reinforced strike plate) alongside a latch lock. Always rekey or replace locks when moving into a new home or when keys are lost."
-    },
-    {
-      keywords: ["rekey", "rekeying", "new home", "moved", "tenant", "lost key", "stolen key"],
-      title: "When to Rekey Locks",
-      answer: "Rekeying changes the internal pin configuration of an existing lock cylinder so old keys no longer work, while letting you keep working keys or establish a unified key setup. It is strongly recommended whenever you move into a new property, change tenants, or suspect a key is missing."
-    },
-    {
-      keywords: ["master key", "restricted", "key control", "commercial", "office", "business"],
-      title: "Master Keying & Restricted Key Profiles",
-      answer: "A master key system gives specific staff or managers access to designated doors while a master key opens the required set of doors. Restricted key profiles help prevent unauthorized key duplication by requiring authorized signature or verification for extra keys."
-    },
-    {
-      keywords: ["digital lock", "smart lock", "pin", "rfid", "tag", "keyless", "yale", "3109", "auto lock"],
-      title: "Digital & Smart Door Locks",
-      answer: "Digital locks allow entry via PIN codes, RFID key tags/cards, or supported smart features, often with mechanical key override and auto-lock options. Change default codes immediately upon installation, avoid easy-to-guess PINs, and replace batteries before low-battery warnings become critical."
-    },
-    {
-      keywords: ["transponder", "car key", "automotive", "immobiliser", "key cutting", "cut to code", "blank"],
-      title: "Car Keys & Transponder Immobilisers",
-      answer: "Many modern vehicles use an immobiliser transponder chip inside the key head that must be paired to the vehicle so the engine starts, even if the blade is cut accurately. Having a working spare key and fresh key fob battery helps prevent stressful lockouts or no-start situations."
-    },
-    {
-      keywords: ["gate", "garage", "remote", "motor", "photocell", "safety beam", "rolling code", "battery"],
-      title: "Garage Doors, Gate Automation & Remotes",
-      answer: "Automated gates and garage doors benefit from regular servicing, working safety sensors/beams, and rolling-code remotes. If a remote loses range or stops responding, test or replace the coin/lithium cell first and verify the opener receiver."
-    },
-    {
-      keywords: ["alarm", "cctv", "camera", "sensor", "motion", "burglary", "jesse", "jb electronics", "027 4977 208"],
-      title: "Alarms, Sensors & Security Cameras",
-      answer: "Layered security combines physical door/window hardware, perimeter lighting or cameras, and intruder alarm detection. For burglar alarm and CCTV camera enquiries, you can also contact Jesse at JB Electronics directly on 027 4977 208."
-    },
-    {
-      keywords: ["hours", "address", "location", "east tamaki", "ormiston", "papakura", "auckland", "phone", "0800", "021"],
-      title: "Workshop, Hours & Contact Details",
-      answer: "AlarmLock Ltd is based at Unit 3, 19 Ormiston Road, East Tamaki, Auckland (open Monday to Friday by appointment, with mobile locksmith coverage across Auckland including Papakura). Call Freephone 0800 420 420, Locksmith Mobile 021 946 115, or email info@alarmlock.co.nz."
-    },
-    {
-      keywords: ["checklist", "security tips", "burglary", "window", "sliding door", "ranch slider"],
-      title: "Practical Property Security Tips",
-      answer: "Key practical steps include securing sliding doors and ground-floor windows, fitting quality deadbolts on exterior doors, keeping entryways well-lit, not hiding spare keys in obvious spots, and testing alarm/lock hardware regularly."
-    }
+  const BOT_CONFIG = {
+    name: "Locky",
+    subtitle: "AlarmLock Virtual Security Helper",
+    avatarSrc: "assets/locky-mascot.svg",
+    welcome:
+      "Kia ora! I'm <strong>Locky</strong>, AlarmLock's security helper. Ask me about lockouts, digital locks (like the Yale 3109), DSC/Paradox alarms, Provision-ISR/Uniview CCTV, car keys, PSPLA licensing, or booking a technician!"
+  };
+
+  const QUICK_CHIPS = [
+    { label: "Emergency Lockout", q: "lockout" },
+    { label: "Yale 3109", q: "yale 3109" },
+    { label: "Alarms & CCTV", q: "alarms cctv" },
+    { label: "Car Keys & Remotes", q: "car key remote" },
+    { label: "PSPLA & NZC Level 4", q: "pspla qualification" },
+    { label: "Book Technician", q: "book" }
   ];
 
-  function findAnswer(queryText) {
-    const q = (queryText || "").toLowerCase().trim();
-    if (!q) {
-      return "Ask me a basic question about PSPLA licensing, deadbolts, rekeying, master keys, digital locks, car transponder keys, gate remotes, or Auckland workshop appointments.";
+  function safe(text) {
+    return String(text || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    }[c]));
+  }
+
+  function getReply(rawInput) {
+    const q = rawInput.toLowerCase();
+
+    if (/lockout|locked out|emergency|urgent|broken key/.test(q)) {
+      return `For urgent lockouts or broken keys in Auckland, call us right away:<br>
+        &bull; Freephone: <a href="tel:0800420420">0800 420 420</a><br>
+        &bull; Direct Mobile: <a href="tel:021946115">021 946 115</a><br>
+        Our mobile locksmith covers East Tamaki, Papakura, and Greater Auckland.`;
     }
-    let bestMatch = null;
-    let bestScore = 0;
-    for (const item of SECURITY_KB) {
-      let score = 0;
-      for (const kw of item.keywords) {
-        if (q.includes(kw)) {
-          score += kw.includes(" ") ? 3 : 1;
-        }
-      }
-      if (score > bestScore) {
-        bestScore = score;
-        bestMatch = item;
-      }
+    if (/yale|3109|digital|smart lock|pin|rfid|keypad/.test(q)) {
+      return `Our best-seller is the <strong>Yale 3109 Digital Mortice Lock</strong> ($549 supply / +$220 install) — stores up to 30 PINs &amp; 40 RFID tags with voice guide &amp; key override. We also fit smart deadbolts and mechanical commercial code locks. <a href="products.html?cat=digital">Browse digital locks &rarr;</a>`;
     }
-    if (bestMatch && bestScore > 0) {
-      return `<strong>${bestMatch.title}:</strong> ${bestMatch.answer}`;
+    if (/alarm|dsc|paradox|cctv|camera|provision|uniview|jesse|jb electronics/.test(q)) {
+      return `We supply and service trade-grade systems from NZ wholesalers (<strong>SWL</strong> &amp; <strong>TSS</strong>):<br>
+        &bull; <strong>Alarms:</strong> DSC PowerSeries Neo (HS2016) &amp; Paradox systems<br>
+        &bull; <strong>CCTV:</strong> Provision-ISR &amp; Uniview 4MP IP NVR kits<br>
+        For burglar alarms &amp; CCTV enquiries, contact <strong>Jesse at JB Electronics</strong> on <a href="tel:0274977208">027 4977 208</a> or <a href="products.html?cat=alarms">view alarm kits &rarr;</a>`;
     }
-    return "I can answer basic security questions on <strong>PSPLA licensing</strong>, <strong>deadbolts &amp; rekeying</strong>, <strong>master keys</strong>, <strong>digital locks</strong>, <strong>car transponder keys</strong>, and <strong>gate/garage remotes</strong>. For specific quotes or urgent locksmith bookings, call <strong>0800 420 420</strong> or <strong>021 946 115</strong>.";
+    if (/car|auto|transponder|ignition|remote|garage|battery|cr2032/.test(q)) {
+      return `We cut and program transponder chip car keys ($185 starting guide price), replace garage &amp; gate remotes ($68 — Merlin, Dominator, B&amp;D, ATA, Nice, FAAC), and fit lithium key batteries ($14.50 2-pack). <a href="products.html?cat=remotes">See remotes &amp; keys &rarr;</a>`;
+    }
+    if (/gate|sliding|motor|automatic/.test(q)) {
+      return `Our <strong>Automated Sliding Gate Motor Kit (600kg)</strong> is $890 supply / +$450 install, complete with 2 remotes, safety photocells, and manual override. <a href="products.html?cat=gates">View gate automation &rarr;</a>`;
+    }
+    if (/pspla|licence|license|coa|cert|level 4|nzqa|qualification|compliant|compliance/.test(q)) {
+      return `Under New Zealand's PSP&amp;PI Act, security technicians and consultants are licensed by the <strong>Private Security Personnel Licensing Authority (PSPLA)</strong> — searchable on the Ministry of Justice public register. We also highlight the <strong>New Zealand Certificate in Electronic Security (Level 4)</strong> industry benchmark. <a href="about.html#compliance">Read compliance &amp; standards &rarr;</a>`;
+    }
+    if (/hour|open|address|where|east tamaki|papakura|ormiston|map|workshop/.test(q)) {
+      return `<strong>AlarmLock Workshop:</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland (Mon&ndash;Fri by appointment).<br>
+        Mobile coverage includes East Tamaki, Papakura &amp; Auckland-wide.<br>
+        Phone: <a href="tel:092996007">(09) 299 6007</a> or <a href="tel:0800420420">0800 420 420</a>.`;
+    }
+    if (/book|quote|price|cost|email|contact|appointment/.test(q)) {
+      return `You can book online via our <a href="contact.html">Contact &amp; Booking Form</a>, email <a href="mailto:info@alarmlock.co.nz">info@alarmlock.co.nz</a>, or call <a href="tel:0800420420">0800 420 420</a>. Need a quick parts list? Add products to your Cart on <a href="products.html">Products</a> to email a quote summary.`;
+    }
+    return `I can help with locksmithing, <strong>Yale 3109</strong> digital locks, <strong>DSC/Paradox</strong> alarms, <strong>Provision-ISR/Uniview</strong> CCTV, car keys, gate motors, or <strong>PSPLA</strong> compliance.<br>
+      Or speak with the team directly on <a href="tel:0800420420">0800 420 420</a> / <a href="tel:021946115">021 946 115</a>.`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const widgetHTML = `
-      <button type="button" class="sec-bot-fab" id="secBotFab" aria-label="Open Security Facts Bot" title="Ask Security Facts Bot">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          <circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 14c1.2 1 4.8 1 6 0"/>
-        </svg>
-        <span>Security Bot</span>
+    const widget = `
+      <button type="button" class="locky-launcher" id="lockyLauncher" aria-label="Chat with ${BOT_CONFIG.name}">
+        <span class="locky-avatar"><img src="${BOT_CONFIG.avatarSrc}" alt="${BOT_CONFIG.name}" width="38" height="38" /></span>
+        <span class="locky-label">
+          <strong>Ask ${BOT_CONFIG.name}</strong>
+          <small>Security Helper &bull; Online</small>
+        </span>
       </button>
-
-      <section class="sec-bot-panel" id="secBotPanel" aria-label="Security Facts Assistant" aria-hidden="true">
-        <div class="sec-bot-header">
-          <div>
-            <strong>Security Facts Bot</strong>
-            <small>Basic security &amp; PSPLA info</small>
+      <section class="locky-panel" id="lockyPanel" aria-label="${BOT_CONFIG.name} Security Chat">
+        <div class="locky-head">
+          <div class="locky-head-left">
+            <img src="${BOT_CONFIG.avatarSrc}" alt="${BOT_CONFIG.name}" />
+            <div>
+              <strong>${BOT_CONFIG.name}</strong>
+              <small>${BOT_CONFIG.subtitle}</small>
+            </div>
           </div>
-          <button type="button" class="sec-bot-close" id="secBotClose" aria-label="Close Security Bot">&times;</button>
+          <button type="button" class="close-btn" id="lockyClose" aria-label="Close Chat">&times;</button>
         </div>
-        <div class="sec-bot-chips" id="secBotChips">
-          <button type="button" class="sec-bot-chip" data-q="What is PSPLA licensing?">PSPLA Licence</button>
-          <button type="button" class="sec-bot-chip" data-q="When should I rekey my locks?">Rekeying</button>
-          <button type="button" class="sec-bot-chip" data-q="How do digital door locks work?">Digital Locks</button>
-          <button type="button" class="sec-bot-chip" data-q="How do I book or call in Auckland?">Contact &amp; Hours</button>
+        <div class="locky-messages" id="lockyMessages">
+          <div class="bot-msg">${BOT_CONFIG.welcome}</div>
         </div>
-        <div class="sec-bot-messages" id="secBotMessages">
-          <div class="sec-bot-msg bot">
-            Hi! I can answer basic questions about <strong>PSPLA security licensing</strong>, locks, rekeying, digital locks, car keys, and gate/garage remotes. Tap a topic or type a question below.
-          </div>
+        <div class="locky-chips" id="lockyChips">
+          ${QUICK_CHIPS.map((c) => `<button type="button" class="locky-chip" data-q="${safe(c.q)}">${safe(c.label)}</button>`).join("")}
         </div>
-        <form class="sec-bot-form" id="secBotForm">
-          <input type="text" id="secBotInput" placeholder="Ask a basic security question..." autocomplete="off" required />
-          <button type="submit">Ask</button>
+        <form class="locky-form" id="lockyForm">
+          <input type="text" id="lockyInput" placeholder="Ask about locks, alarms, CCTV..." autocomplete="off" />
+          <button type="submit" class="locky-send">Send</button>
         </form>
       </section>
     `;
+    document.body.insertAdjacentHTML("beforeend", widget);
 
-    document.body.insertAdjacentHTML("beforeend", widgetHTML);
+    const launcher = document.getElementById("lockyLauncher");
+    const panel = document.getElementById("lockyPanel");
+    const closeBtn = document.getElementById("lockyClose");
+    const messages = document.getElementById("lockyMessages");
+    const form = document.getElementById("lockyForm");
+    const input = document.getElementById("lockyInput");
 
-    const fab = document.getElementById("secBotFab");
-    const panel = document.getElementById("secBotPanel");
-    const closeBtn = document.getElementById("secBotClose");
-    const form = document.getElementById("secBotForm");
-    const input = document.getElementById("secBotInput");
-    const messages = document.getElementById("secBotMessages");
-    const chips = document.getElementById("secBotChips");
+    const toggleChat = () => {
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) input.focus();
+    };
+    launcher.addEventListener("click", toggleChat);
+    closeBtn.addEventListener("click", toggleChat);
 
-    function setOpen(isOpen) {
-      panel.classList.toggle("open", isOpen);
-      panel.setAttribute("aria-hidden", String(!isOpen));
-      if (isOpen) {
-        setTimeout(() => input.focus(), 100);
-      }
-    }
-
-    function appendMsg(text, sender) {
+    function appendMessage(html, cls) {
       const div = document.createElement("div");
-      div.className = `sec-bot-msg ${sender}`;
-      if (sender === "user") {
-        div.textContent = text;
-      } else {
-        div.innerHTML = text;
-      }
+      div.className = cls;
+      div.innerHTML = html;
       messages.appendChild(div);
       messages.scrollTop = messages.scrollHeight;
     }
 
-    fab.addEventListener("click", () => {
-      setOpen(!panel.classList.contains("open"));
-    });
-
-    closeBtn.addEventListener("click", () => setOpen(false));
-
-    if (chips) {
-      chips.querySelectorAll(".sec-bot-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const q = chip.getAttribute("data-q") || chip.textContent;
-          setOpen(true);
-          appendMsg(q, "user");
-          appendMsg(findAnswer(q), "bot");
-        });
-      });
+    function sendUserQuery(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      appendMessage(safe(trimmed), "user-msg");
+      setTimeout(() => {
+        appendMessage(getReply(trimmed), "bot-msg");
+      }, 180);
     }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const q = input.value.trim();
-      if (!q) return;
-      appendMsg(q, "user");
-      appendMsg(findAnswer(q), "bot");
+      sendUserQuery(input.value);
       input.value = "";
+    });
+
+    document.getElementById("lockyChips").querySelectorAll(".locky-chip").forEach((chip) => {
+      chip.addEventListener("click", () => sendUserQuery(chip.textContent));
     });
   });
 })();

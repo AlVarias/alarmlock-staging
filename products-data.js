@@ -1,13 +1,19 @@
+// AlarmLock Total Security NZ (v18) — Product Catalogue Data
+// Pricing for trade-grade alarm/CCTV packages is set to null ("Quote / POA")
+// so you can confirm current SWL / TSS wholesale & install margins before publishing.
+
 const ALARMLOCK_PRODUCTS = [
   {
     id: "yale-3109",
     name: "Yale 3109 Digital Mortice Door Lock",
     category: "digital",
     categoryLabel: "Popular Digital Locks",
-    image: "images/yale-3109.svg",
+    supplier: "ASSA ABLOY",
+    badge: "Best Seller",
+    badgeStyle: "red",
     price: 549.00,
     installPrice: 220.00,
-    badge: "Best Seller",
+    iconType: "digital-lock",
     shortDesc: "Keyless PIN code & RFID proximity tag entry with voice guide, auto-lock, and mechanical key override.",
     specs: [
       "Stores up to 30 user PIN codes & 40 RFID key tags",
@@ -20,12 +26,14 @@ const ALARMLOCK_PRODUCTS = [
     id: "smart-deadbolt",
     name: "Smart Touchpad Digital Deadbolt",
     category: "digital",
-    categoryLabel: "Latest Digital Locks",
-    image: "images/smart-deadbolt.svg",
+    categoryLabel: "Digital Locks",
+    supplier: "Retail / Trade",
+    badge: "Keyless Entry",
+    badgeStyle: "",
     price: 389.00,
     installPrice: 165.00,
-    badge: "Keyless Entry",
-    shortDesc: "Sleek backlit touchscreen deadbolt with temporary guest PINs and anti-peep code protection.",
+    iconType: "digital-lock",
+    shortDesc: "Backlit touchscreen deadbolt with temporary guest PINs and anti-peep code protection.",
     specs: [
       "Backlit weather-resistant touch keypad",
       "One-time PIN codes ideal for family, cleaners, or guests",
@@ -38,11 +46,13 @@ const ALARMLOCK_PRODUCTS = [
     name: "Heavy-Duty Commercial Push-Button Code Lock",
     category: "digital",
     categoryLabel: "Digital Locks",
-    image: "images/keypad-lock.svg",
+    supplier: "Trade Grade",
+    badge: "Commercial",
+    badgeStyle: "",
     price: 325.00,
     installPrice: 180.00,
-    badge: "Commercial Grade",
-    shortDesc: "Mechanical non-battery digital code lock built for high-traffic office doors, storerooms, and staff entrances.",
+    iconType: "keypad",
+    shortDesc: "Mechanical non-battery digital code lock built for high-traffic office doors and staff entrances.",
     specs: [
       "100% mechanical operation — zero batteries required",
       "Satin chrome heavy-duty commercial lever handle",
@@ -51,20 +61,98 @@ const ALARMLOCK_PRODUCTS = [
     ]
   },
   {
+    id: "dsc-neo-hs2016",
+    name: "DSC PowerSeries Neo HS2016 Hybrid Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarms & Detection",
+    supplier: "SWL NZ",
+    badge: "Trade Favourite",
+    badgeStyle: "red",
+    price: null,
+    installPrice: null,
+    iconType: "alarm",
+    shortDesc: "Flexible hybrid wired/wireless intruder alarm system with PowerG long-range encrypted wireless support.",
+    specs: [
+      "Supports hardwired zones plus optional PowerG wireless devices",
+      "Expandable from 6 onboard zones up to 16+ (Neo HS2016)",
+      "LCD/touchscreen keypad options & Stay/Away arming profiles",
+      "Professional installation & pet-immune sensor upgrades available"
+    ]
+  },
+  {
+    id: "paradox-m25-kit",
+    name: "Paradox Wireless / Magellan Intruder Alarm Kit",
+    category: "alarms",
+    categoryLabel: "Alarms & Detection",
+    supplier: "TSS NZ",
+    badge: "Smart Ready",
+    badgeStyle: "",
+    price: null,
+    installPrice: null,
+    iconType: "alarm",
+    shortDesc: "Reliable Paradox residential & commercial intrusion kit supplied through Trade Security Supplies NZ.",
+    specs: [
+      "Paradox M25 / Magellan wireless ecosystem compatibility",
+      "Optional wireless external siren with blue strobe (SR230 class)",
+      "Pet-friendly motion detectors & Stay arming support",
+      "Servicing & expansion for Spectra, Magellan & Digiplex EVO panels"
+    ]
+  },
+  {
+    id: "provision-4ch-kit",
+    name: "Provision-ISR 4-Camera 4MP PoE NVR CCTV Kit",
+    category: "cctv",
+    categoryLabel: "CCTV & Surveillance",
+    supplier: "SWL NZ",
+    badge: "NDAA / Trade",
+    badgeStyle: "red",
+    price: null,
+    installPrice: null,
+    iconType: "cctv",
+    shortDesc: "4MP S-Sight IP camera package with PoE NVR, night vision, Check Point cybersecurity edge protection, and mobile app.",
+    specs: [
+      "4× 4MP weatherproof turret/bullet IP cameras with IR night vision",
+      "4-channel PoE NVR with local HDD recording (single-cable PoE)",
+      "DDA smart analytics for accurate human/vehicle alerts",
+      "Remote live view & playback on iOS, Android, and PC"
+    ]
+  },
+  {
+    id: "uniview-ip-kit",
+    name: "Uniview 4MP Commercial IP Camera System",
+    category: "cctv",
+    categoryLabel: "CCTV & Surveillance",
+    supplier: "TSS NZ",
+    badge: "Commercial IP",
+    badgeStyle: "",
+    price: null,
+    installPrice: null,
+    iconType: "cctv",
+    shortDesc: "High-definition Uniview IP surveillance kit sourced via TSS NZ — engineered for crisp retail, office, and home coverage.",
+    specs: [
+      "High-definition IP cameras with Smart IR night clarity",
+      "H.265 compression to maximize NVR storage retention",
+      "Weather-rated outdoor housings for NZ conditions",
+      "Custom 4, 8, and 16 camera layouts quoted to site"
+    ]
+  },
+  {
     id: "deadbolt-set",
     name: "High-Security Double Cylinder Deadbolt",
     category: "locks",
     categoryLabel: "Mechanical Locks",
-    image: "images/deadbolt-set.svg",
+    supplier: "Locksmith Spec",
+    badge: "Insurance Spec",
+    badgeStyle: "",
     price: 115.00,
     installPrice: 120.00,
-    badge: "Insurance Spec",
+    iconType: "deadbolt",
     shortDesc: "Hardened steel deadbolt with anti-drill cylinder protection and heavy-duty strike plate for exterior doors.",
     specs: [
       "Solid 25mm throw hardened steel bolt",
       "Anti-saw & anti-drill hardened pins",
       "Can be keyed alike to your existing house keys",
-      "Available in Satin Chrome, Brushed Nickel, or Matte Black"
+      "Satin Chrome, Brushed Nickel, or Matte Black"
     ]
   },
   {
@@ -72,13 +160,15 @@ const ALARMLOCK_PRODUCTS = [
     name: "Restricted Master Key Euro Cylinder",
     category: "locks",
     categoryLabel: "Mechanical Locks",
-    image: "images/master-cylinder.svg",
+    supplier: "Locksmith Spec",
+    badge: "Restricted Key",
+    badgeStyle: "",
     price: 145.00,
     installPrice: 85.00,
-    badge: "Restricted Key",
-    shortDesc: "High-security restricted profile cylinder preventing unauthorized key duplication for commercial & rental properties.",
+    iconType: "key",
+    shortDesc: "Legally protected restricted profile cylinder preventing unauthorized key duplication for commercial & rental sites.",
     specs: [
-      "Legally protected key profile — copies require authorized signature",
+      "Protected key profile — copies require authorized signature",
       "Custom master key hierarchy design available",
       "Anti-pick and anti-bump precision pin tumblers",
       "Supplied with 2 restricted keys per cylinder"
@@ -89,16 +179,18 @@ const ALARMLOCK_PRODUCTS = [
     name: "Automotive Transponder & Remote Car Key",
     category: "automotive",
     categoryLabel: "Automotive Keys",
-    image: "images/transponder-key.svg",
+    supplier: "AlarmLock Workshop",
+    badge: "Cut & Coded",
+    badgeStyle: "",
     price: 185.00,
     installPrice: 0,
-    badge: "Cut & Coded",
+    iconType: "key",
     shortDesc: "Replacement or spare transponder chip car key cut to code and programmed to your vehicle immobiliser.",
     specs: [
       "Precision laser or edge-cut blade using latest key machines",
       "Includes immobiliser transponder chip programming",
-      "Covers most Japanese, European, and Australasian vehicles",
-      "Please include vehicle Make, Model & Year at checkout"
+      "Covers most Japanese, European & Australasian vehicles",
+      "Provide vehicle Make, Model & Year at checkout"
     ]
   },
   {
@@ -106,10 +198,12 @@ const ALARMLOCK_PRODUCTS = [
     name: "Garage Door & Automatic Gate Remote",
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
-    image: "images/gate-remote.svg",
+    supplier: "Multi-Brand",
+    badge: "Ready to Code",
+    badgeStyle: "",
     price: 68.00,
     installPrice: 0,
-    badge: "Ready to Code",
+    iconType: "remote",
     shortDesc: "Genuine and compatible rolling-code replacement transmitters for major NZ garage door and gate openers.",
     specs: [
       "Compatible with Merlin, Dominator, B&D, ATA, Nice & FAAC",
@@ -123,10 +217,12 @@ const ALARMLOCK_PRODUCTS = [
     name: "Automated Sliding Gate Motor Kit (600kg)",
     category: "gates",
     categoryLabel: "Gate Automation",
-    image: "images/gate-motor.svg",
+    supplier: "Trade Grade",
+    badge: "Complete Kit",
+    badgeStyle: "",
     price: 890.00,
     installPrice: 450.00,
-    badge: "Complete Kit",
+    iconType: "gate",
     shortDesc: "Reliable residential & light-commercial sliding gate motor kit with 2 remotes, safety photocells, and manual release key.",
     specs: [
       "Rated for sliding gates up to 600kg",
@@ -140,152 +236,18 @@ const ALARMLOCK_PRODUCTS = [
     name: "Lithium Remote & Car Key Battery Pack (2-Pack)",
     category: "remotes",
     categoryLabel: "Remotes & Batteries",
-    image: "images/remote-battery.svg",
+    supplier: "In Store",
+    badge: "In Stock",
+    badgeStyle: "",
     price: 14.50,
     installPrice: 0,
-    badge: "In Stock",
-    shortDesc: "High-capacity 3V CR2032 / CR2025 / CR2016 or 12V 27A / 23A lithium cells for car keys and gate remotes.",
+    iconType: "remote",
+    shortDesc: "Long-life 3V CR2032 / CR2025 / CR2016 or 12V 27A / 23A lithium cells for car keys and gate remotes.",
     specs: [
-      "Long-life industrial-grade lithium cells",
-      "Specify battery code (e.g. CR2032, CR2025, 27A) in order notes",
-      "Free battery fitment & RF signal test at East Tamaki workshop",
+      "Industrial-grade lithium cells",
+      "Specify battery code (CR2032, CR2025, 27A, etc.) in order notes",
+      "Free fitment & RF test at East Tamaki workshop",
       "Auckland-wide courier or workshop pickup"
-    ]
-  },
-  {
-    id: "dsc-neo-hs2016-kit",
-    name: "DSC PowerSeries Neo HS2016 Alarm Kit",
-    category: "alarms",
-    categoryLabel: "Alarms & Keypads",
-    image: "images/dsc-neo.svg",
-    price: 549.00,
-    installPrice: 380.00,
-    badge: "Popular Alarm",
-    shortDesc: "Commercial & residential DSC PowerSeries Neo HS2016 hybrid alarm kit with keypad, PIR sensors, and sirens.",
-    specs: [
-      "Expandable 6 to 16 hardwired/wireless zones (PowerG ready)",
-      "Includes LCD keypad, dual PIR motion detectors & reed switch",
-      "12V backup battery & internal/external siren kit included",
-      "Full Auckland onsite installation & programming by AlarmLock"
-    ]
-  },
-  {
-    id: "provision-isr-4k-cctv",
-    name: "Provision-ISR 4K CCTV Camera Kit",
-    category: "cctv",
-    categoryLabel: "CCTV & Surveillance",
-    image: "images/provision-cctv.svg",
-    price: 899.00,
-    installPrice: 450.00,
-    badge: "4K Surveillance",
-    shortDesc: "High-definition Provision-ISR IP CCTV surveillance package with NVR recorder, 4x dome/turret cameras, and mobile app viewing.",
-    specs: [
-      "4x 4K / 8MP weatherproof IR night-vision cameras (IP67)",
-      "4-channel PoE NVR with 2TB surveillance-grade HDD",
-      "Remote viewing via Provision Cam2 mobile & desktop app",
-      "Motion/line-crossing smart alerts & onsite NZ installation"
-    ]
-  },
-  {
-    id: "paradox-spectra-alarm-kit",
-    name: "Paradox Spectra SP / MG Alarm Kit",
-    category: "alarms",
-    categoryLabel: "Alarms & Keypads",
-    image: "images/paradox-alarm.svg",
-    price: 529.00,
-    installPrice: 380.00,
-    badge: "Hybrid Alarm",
-    shortDesc: "Reliable Paradox Spectra SP / Magellan hybrid intruder alarm system with keypad, motion sensors, and siren.",
-    specs: [
-      "Paradox SP6000 / MG5050 control panel with StayD security mode",
-      "Includes K32LCD+ or K10V keypad & pet-immune PIR sensors",
-      "Supports wired & wireless expansion modules and 4G reporting",
-      "Onsite Auckland installation, testing & battery backup setup"
-    ]
-  },
-  {
-    id: "paradox-tm70-keypad",
-    name: "Paradox TM70 Touch Keypad & Expansion",
-    category: "alarms",
-    categoryLabel: "Alarms & Keypads",
-    image: "images/paradox-tm70.svg",
-    price: 289.00,
-    installPrice: 140.00,
-    badge: "Touchscreen",
-    shortDesc: "Sleek 7-inch Paradox TM70 color touchscreen keypad for easy arming, zone status monitoring, and floorplan views.",
-    specs: [
-      "7-inch bright capacitive color touchscreen display",
-      "Compatible with Paradox Spectra SP, Magellan MG & EVO panels",
-      "Quick Stay, Sleep, and Away arming with zone bypass menu",
-      "Professional onsite upgrade & programming available"
-    ]
-  },
-  {
-    id: "lockwood-001touch-plus",
-    name: "Lockwood 001Touch Plus Keyless Deadlatch",
-    category: "digital",
-    categoryLabel: "Digital Locks",
-    image: "images/lockwood-001touch.svg",
-    price: 429.00,
-    installPrice: 195.00,
-    badge: "Keyless Entry",
-    shortDesc: "Modern keyless touchscreen deadlatch combining Lockwood's trusted 001 body with PIN code and smart-home convenience.",
-    specs: [
-      "Replaces standard Lockwood 001 deadlatch footprint",
-      "Backlit touch keypad with up to 20 user PIN codes",
-      "Auto-relock and privacy lockout modes built in",
-      "Mechanical key override for complete peace of mind"
-    ]
-  },
-  {
-    id: "lockwood-001-deadlatch",
-    name: "Lockwood 001 Double Cylinder Deadlatch",
-    category: "locks",
-    categoryLabel: "Mechanical Locks",
-    image: "images/lockwood-001.svg",
-    price: 169.00,
-    installPrice: 135.00,
-    badge: "Classic NZ Spec",
-    shortDesc: "New Zealand's iconic high-security residential deadlatch with dual-cylinder deadlocking and heavy-duty strike.",
-    specs: [
-      "18mm stainless steel latch bolt with anti-jimmy protection",
-      "Keyed from inside and outside for maximum security",
-      "Cut-resistant case & 5-pin tumbler cylinder (rekeyable)",
-      "Available in Satin Chrome, Chrome Plate & Everbrass"
-    ]
-  },
-  {
-    id: "carbine-nk1-digital-lever",
-    name: "Carbine NK1 Digital Entrance Lever Set",
-    category: "digital",
-    categoryLabel: "Digital Locks",
-    image: "images/carbine-nk1.svg",
-    price: 279.00,
-    installPrice: 160.00,
-    badge: "Commercial Grade",
-    shortDesc: "Heavy-duty digital push-button entrance lever lock ideal for offices, clinics, and side doors.",
-    specs: [
-      "100% mechanical push-button operation — no batteries needed",
-      "Easy on-door code change with C4 key override",
-      "Heavy-duty commercial lever handle with passage option",
-      "Weather-resistant satin chrome finish"
-    ]
-  },
-  {
-    id: "brava-commercial-lever",
-    name: "Brava Commercial 6-Pin Entrance Lever Set",
-    category: "locks",
-    categoryLabel: "Mechanical Locks",
-    image: "images/brava-lever.svg",
-    price: 129.00,
-    installPrice: 110.00,
-    badge: "Fire Rated",
-    shortDesc: "Commercial-grade cylindrical entrance lever lockset with 6-pin cylinder for offices, shops, and rentals.",
-    specs: [
-      "6-pin tumbler cylinder compatible with master key systems",
-      "Adjustable 60mm / 70mm latch backset",
-      "Fire-rated heavy-duty stainless steel rose & lever",
-      "Keyed alike or restricted key options available"
     ]
   }
 ];

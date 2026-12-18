@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Printable A4 Promotional Flyer | AlarmLock Total Security</title>
+  <style>
+    :root { --red: #D91E2A; --navy: #0F172A; --slate: #475569; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #E2E8F0; padding: 18px; }
+    .toolbar { max-width: 210mm; margin: 0 auto 14px; display: flex; justify-content: space-between; align-items: center; background: #FFF; padding: 12px 16px; border-radius: 10px; }
+    .toolbar button { background: var(--red); color: #FFF; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 800; cursor: pointer; }
+    .page {
+      width: 210mm; min-height: 297mm; margin: 0 auto; background: #FFFFFF;
+      box-shadow: 0 10px 28px rgba(15,23,42,0.16); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .flyer-top {
+      background: linear-gradient(135deg, var(--navy) 0%, #7F1D1D 100%);
+      color: #FFFFFF; padding: 16mm 14mm 14mm; text-align: center;
+      border-bottom: 4mm solid var(--red);
+    }
+    .flyer-top img.logo { height: 18mm; background: #FFF; padding: 2.5mm 5mm; border-radius: 3mm; margin: 0 auto 6mm; }
+    .flyer-top h1 { font-size: 28pt; font-weight: 900; line-height: 1.08; margin-bottom: 3mm; }
+    .flyer-top p { font-size: 13pt; color: #FEE2E2; }
+    .flyer-body { padding: 12mm 14mm; flex: 1; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-bottom: 8mm; }
+    .box { border: 0.6mm solid #CBD5E1; border-top: 2mm solid var(--red); border-radius: 3mm; padding: 5mm; }
+    .box h3 { font-size: 12.5pt; color: var(--navy); margin-bottom: 2mm; }
+    .box ul { padding-left: 5mm; font-size: 10pt; color: #334155; line-height: 1.55; }
+    .highlight {
+      background: #FEF2F2; border: 0.6mm solid #FECACA; border-radius: 4mm; padding: 6mm;
+      display: flex; justify-content: space-between; align-items: center; gap: 6mm; margin-bottom: 7mm;
+    }
+    .highlight img { width: 22mm; height: 22mm; }
+    .cta-bar {
+      background: var(--navy); color: #FFFFFF; padding: 9mm 14mm;
+      display: flex; justify-content: space-between; align-items: center; gap: 6mm;
+    }
+    .cta-bar .phone { font-size: 24pt; font-weight: 900; color: #F87171; }
+    .cta-bar img.qr { width: 25mm; height: 25mm; background: #FFF; padding: 1.5mm; border-radius: 2mm; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #FFF; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>AlarmLock A4 Flyer &mdash; Ready to Print or Export PDF</strong>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <main class="page">
+    <header class="flyer-top">
+      <img src="assets/alarmlock-logo.svg" alt="AlarmLock Total Security" class="logo" />
+      <h1>Protect Your Home, Vehicle &amp; Business</h1>
+      <p>25+ Years Trusted Auckland Locksmiths &amp; Total Security Specialists</p>
+    </header>
+    <section class="flyer-body">
+      <div class="grid">
+        <div class="box"><h3>Locksmithing &amp; Rekeying</h3><ul><li>Emergency lockouts &amp; repairs</li><li>Deadbolts &amp; window/slider bolts</li><li>New home rekeying &amp; master keys</li></ul></div>
+        <div class="box"><h3>Digital Door Locks</h3><ul><li>Yale 3109 PIN &amp; RFID mortice locks</li><li>Smart touchscreen deadbolts</li><li>Commercial push-button code locks</li></ul></div>
+        <div class="box"><h3>Alarms &amp; IP CCTV</h3><ul><li>DSC PowerSeries Neo &amp; Paradox</li><li>Provision-ISR &amp; Uniview 4MP IP CCTV</li><li>Alarms/CCTV: Jesse 027 4977 208</li></ul></div>
+        <div class="box"><h3>Car Keys &amp; Gate Automation</h3><ul><li>Transponder &amp; ignition keys to code</li><li>Merlin, ATA, B&amp;D &amp; FAAC remotes</li><li>Sliding gate motors &amp; safety beams</li></ul></div>
+      </div>
+      <div class="highlight">
+        <img src="assets/locky-mascot.svg" alt="Locky" />
+        <div>
+          <strong style="font-size:12pt;color:#991B1B;">Chat Online with Locky &amp; Browse Hardware</strong>
+          <p style="font-size:10pt;color:#334155;margin-top:1mm;">Visit <strong>alarmlock.co.nz</strong> for digital locks, security checklists, PSPLA compliance details, and instant product quote requests.</p>
+        </div>
+      </div>
+      <p style="text-align:center;font-size:9.5pt;color:#475569;"><strong>Workshop (Mon&ndash;Fri by appointment):</strong> Unit 3, 19 Ormiston Road, East Tamaki, Auckland &bull; Mobile service across Papakura &amp; Greater Auckland</p>
+    </section>
+    <footer class="cta-bar">
+      <div>
+        <div style="font-size:9pt;text-transform:uppercase;letter-spacing:0.08em;color:#CBD5E1;">Call Today &mdash; Freephone Auckland</div>
+        <div class="phone">0800 420 420</div>
+        <div style="font-size:10pt;">Mobile: <strong>021 946 115</strong> &bull; Landline: <strong>(09) 299 6007</strong> &bull; info@alarmlock.co.nz</div>
+      </div>
+      <div style="text-align:center;">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&color=0F172A&bgcolor=FFFFFF&data=https%3A%2F%2Falarmlock.co.nz" alt="QR Code to alarmlock.co.nz" class="qr" />
+        <div style="font-size:7pt;color:#E2E8F0;margin-top:1mm;">alarmlock.co.nz</div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
