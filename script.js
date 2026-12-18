@@ -1,94 +1,5 @@
-// AlarmLock Total Security NZ (v18) — Core Site Logic
-// Edit ALARMLOCK_CONFIG to customize contact details, PSPLA number, or Supabase endpoint.
-
-const ALARMLOCK_CONFIG = {
-  company: "AlarmLock Ltd",
-  freephone: "0800 420 420",
-  mobile: "021 946 115",
-  landline: "(09) 299 6007",
-  alarmsPartnerName: "Jesse (JB Electronics)",
-  alarmsPartnerMobile: "027 4977 208",
-  email: "info@alarmlock.co.nz",
-  address: "Unit 3, 19 Ormiston Road, East Tamaki, Auckland",
-  psplaNote: "Verify current licence status on the NZ Ministry of Justice PSPLA Public Register",
-  // Optional: wire up your Supabase project later if logging bookings directly from this site
-  supabaseUrl: "",
-  supabaseAnonKey: ""
-};
-
-function escapeHtml(str) {
-  return String(str || "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-function getProductSvg(type) {
-  const icons = {
-    "digital-lock": `<svg width="92" height="92" viewBox="0 0 96 96" fill="none">
-      <rect x="26" y="8" width="44" height="80" rx="10" fill="#0F172A" stroke="#D91E2A" stroke-width="3"/>
-      <rect x="34" y="18" width="28" height="30" rx="4" fill="#1E293B"/>
-      <circle cx="40" cy="25" r="2.2" fill="#FFFFFF"/><circle cx="48" cy="25" r="2.2" fill="#FFFFFF"/><circle cx="56" cy="25" r="2.2" fill="#FFFFFF"/>
-      <circle cx="40" cy="33" r="2.2" fill="#FFFFFF"/><circle cx="48" cy="33" r="2.2" fill="#D91E2A"/><circle cx="56" cy="33" r="2.2" fill="#FFFFFF"/>
-      <circle cx="40" cy="41" r="2.2" fill="#FFFFFF"/><circle cx="48" cy="41" r="2.2" fill="#FFFFFF"/><circle cx="56" cy="41" r="2.2" fill="#FFFFFF"/>
-      <rect x="34" y="58" width="38" height="9" rx="4.5" fill="#CBD5E1"/>
-      <circle cx="48" cy="76" r="4" fill="#475569"/>
-    </svg>`,
-    "keypad": `<svg width="92" height="92" viewBox="0 0 96 96" fill="none">
-      <rect x="28" y="10" width="40" height="76" rx="7" fill="#CBD5E1" stroke="#0F172A" stroke-width="3"/>
-      <rect x="36" y="20" width="24" height="34" rx="3" fill="#475569"/>
-      <rect x="39" y="24" width="6" height="5" rx="1" fill="#F8FAFC"/><rect x="51" y="24" width="6" height="5" rx="1" fill="#F8FAFC"/>
-      <rect x="39" y="33" width="6" height="5" rx="1" fill="#F8FAFC"/><rect x="51" y="33" width="6" height="5" rx="1" fill="#F8FAFC"/>
-      <rect x="39" y="42" width="6" height="5" rx="1" fill="#D91E2A"/><rect x="51" y="42" width="6" height="5" rx="1" fill="#F8FAFC"/>
-      <rect x="34" y="64" width="36" height="8" rx="4" fill="#0F172A"/>
-    </svg>`,
-    "alarm": `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
-      <rect x="12" y="22" width="72" height="52" rx="10" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
-      <rect x="20" y="30" width="56" height="22" rx="4" fill="#0F172A"/>
-      <text x="48" y="45" text-anchor="middle" fill="#22C55E" font-size="10" font-family="monospace" font-weight="bold">READY</text>
-      <circle cx="28" cy="62" r="4" fill="#D91E2A"/><circle cx="42" cy="62" r="4" fill="#CBD5E1"/>
-      <circle cx="56" cy="62" r="4" fill="#CBD5E1"/><circle cx="70" cy="62" r="4" fill="#16A34A"/>
-      <path d="M48 10v8M32 14l4 5M64 14l-4 5" stroke="#D91E2A" stroke-width="3" stroke-linecap="round"/>
-    </svg>`,
-    "cctv": `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
-      <circle cx="48" cy="48" r="34" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
-      <circle cx="48" cy="48" r="22" fill="#1E293B"/>
-      <circle cx="48" cy="48" r="11" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5"/>
-      <circle cx="45" cy="44" r="3" fill="#FFFFFF" opacity="0.7"/>
-      <circle cx="63" cy="33" r="3.5" fill="#D91E2A"/>
-    </svg>`,
-    "deadbolt": `<svg width="92" height="92" viewBox="0 0 96 96" fill="none">
-      <circle cx="42" cy="48" r="28" fill="#CBD5E1" stroke="#0F172A" stroke-width="3"/>
-      <circle cx="42" cy="48" r="14" fill="#94A3B8" stroke="#0F172A" stroke-width="2.5"/>
-      <rect x="40" y="39" width="4" height="18" rx="2" fill="#0F172A"/>
-      <rect x="66" y="40" width="22" height="16" rx="3" fill="#D91E2A" stroke="#0F172A" stroke-width="2.5"/>
-    </svg>`,
-    "key": `<svg width="92" height="92" viewBox="0 0 96 96" fill="none">
-      <circle cx="32" cy="48" r="18" fill="#FFFFFF" stroke="#D91E2A" stroke-width="6"/>
-      <circle cx="32" cy="48" r="6" fill="#0F172A"/>
-      <path d="M50 48h34M68 48v10M79 48v13" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
-    </svg>`,
-    "remote": `<svg width="92" height="92" viewBox="0 0 96 96" fill="none">
-      <rect x="28" y="14" width="40" height="68" rx="16" fill="#0F172A" stroke="#475569" stroke-width="3"/>
-      <circle cx="48" cy="32" r="7" fill="#D91E2A"/>
-      <circle cx="48" cy="50" r="6" fill="#64748B"/>
-      <circle cx="48" cy="66" r="5" fill="#475569"/>
-      <path d="M40 8c4-4 12-4 16 0" stroke="#D91E2A" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>`,
-    "gate": `<svg width="96" height="96" viewBox="0 0 96 96" fill="none">
-      <path d="M12 66h72M14 66V30h68v36" stroke="#0F172A" stroke-width="3"/>
-      <path d="M24 30v36M36 30v36M48 30v36M60 30v36M72 30v36" stroke="#94A3B8" stroke-width="2.5"/>
-      <rect x="16" y="48" width="26" height="24" rx="5" fill="#D91E2A" stroke="#0F172A" stroke-width="2.5"/>
-      <circle cx="29" cy="60" r="5" fill="#FFFFFF"/>
-    </svg>`
-  };
-  return icons[type] || icons["digital-lock"];
-}
-
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Mobile Navigation Toggle
+  // Mobile Menu Toggle
   const mobileToggle = document.getElementById("mobileToggle");
   const navMenu = document.getElementById("navMenu");
   if (mobileToggle && navMenu) {
@@ -98,8 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Shopping Cart (localStorage)
-  const CART_KEY = "alarmlock_nz_v18_cart";
+  // Shopping / Quote Cart State
+  const CART_KEY = "alarmlock_nz_cart_v19";
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { cart = []; }
 
@@ -107,14 +18,56 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
     renderCartUI();
   }
-
-  function formatNZD(val) {
-    return "$" + Number(val).toFixed(2);
+  function formatNZD(amount) {
+    return "$" + Number(amount).toFixed(2);
+  }
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
   }
 
-  const drawerMarkup = `
+  function addToCart(productId, optionLabel, unitPrice, isPOA = false) {
+    if (typeof ALARMLOCK_PRODUCTS === "undefined") return;
+    const product = ALARMLOCK_PRODUCTS.find((p) => p.id === productId);
+    if (!product) return;
+    const cartKey = productId + "::" + optionLabel;
+    const existing = cart.find((item) => item.key === cartKey);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        key: cartKey,
+        id: product.id,
+        name: product.name,
+        image: product.image,
+        option: optionLabel,
+        price: isPOA ? 0 : Number(unitPrice),
+        isPOA: Boolean(isPOA),
+        qty: 1
+      });
+    }
+    saveCart();
+    openCartDrawer();
+  }
+
+  function updateCartQty(cartKey, delta) {
+    const item = cart.find((i) => i.key === cartKey);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter((i) => i.key !== cartKey);
+    saveCart();
+  }
+
+  function removeCartItem(cartKey) {
+    cart = cart.filter((i) => i.key !== cartKey);
+    saveCart();
+  }
+
+  // Inject Cart Drawer
+  const drawerHTML = `
     <div class="drawer-backdrop" id="cartBackdrop"></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Order & Quote Cart">
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Order and Quote Cart">
       <div class="cart-header">
         <h3>Order &amp; Quote Cart</h3>
         <button class="close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
@@ -122,15 +75,17 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="cart-body" id="cartBody"></div>
       <div class="cart-footer" id="cartFooter">
         <div class="cart-total-row">
-          <span>Estimated Priced Total:</span>
+          <span>Estimated Total (NZD):</span>
           <span id="cartTotalAmount">$0.00</span>
         </div>
-        <p style="font-size:0.78rem;color:#64748B;margin-bottom:10px;">Items marked POA / Quote are included in your enquiry summary without charge until quoted.</p>
-        <button class="btn btn-primary" id="proceedCheckoutBtn" style="width:100%;">Request Order / Quote</button>
+        <div id="poaNoticeLine" style="font-size:0.78rem; color:#0284C7; font-weight:700; margin-bottom:10px; display:none;">
+          * Plus POA quote items to be confirmed by our team.
+        </div>
+        <button class="btn btn-primary" id="proceedCheckoutBtn" style="width:100%;">Proceed to Order / Quote Request</button>
       </div>
     </aside>
   `;
-  document.body.insertAdjacentHTML("beforeend", drawerMarkup);
+  document.body.insertAdjacentHTML("beforeend", drawerHTML);
 
   const cartDrawer = document.getElementById("cartDrawer");
   const cartBackdrop = document.getElementById("cartBackdrop");
@@ -139,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cartBody = document.getElementById("cartBody");
   const cartFooter = document.getElementById("cartFooter");
   const cartTotalAmount = document.getElementById("cartTotalAmount");
+  const poaNoticeLine = document.getElementById("poaNoticeLine");
   const proceedCheckoutBtn = document.getElementById("proceedCheckoutBtn");
   let checkoutMode = false;
 
@@ -156,53 +112,21 @@ document.addEventListener("DOMContentLoaded", () => {
   if (openCartBtn) openCartBtn.addEventListener("click", openCartDrawer);
   if (closeCartBtn) closeCartBtn.addEventListener("click", closeCartDrawer);
   if (cartBackdrop) cartBackdrop.addEventListener("click", closeCartDrawer);
-  if (proceedCheckoutBtn) proceedCheckoutBtn.addEventListener("click", () => {
-    checkoutMode = true;
-    renderCartUI();
-  });
-
-  function addToCart(productId, optionLabel, unitPrice) {
-    if (typeof ALARMLOCK_PRODUCTS === "undefined") return;
-    const p = ALARMLOCK_PRODUCTS.find((x) => x.id === productId);
-    if (!p) return;
-    const key = `${productId}::${optionLabel}`;
-    const existing = cart.find((i) => i.key === key);
-    if (existing) {
-      existing.qty += 1;
-    } else {
-      cart.push({
-        key,
-        id: p.id,
-        name: p.name,
-        option: optionLabel,
-        price: unitPrice === null ? null : Number(unitPrice),
-        qty: 1
-      });
-    }
-    saveCart();
-    openCartDrawer();
-  }
-
-  function updateQty(key, delta) {
-    const item = cart.find((i) => i.key === key);
-    if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) cart = cart.filter((i) => i.key !== key);
-    saveCart();
-  }
+  if (proceedCheckoutBtn) proceedCheckoutBtn.addEventListener("click", () => { checkoutMode = true; renderCartUI(); });
 
   function renderCartUI() {
-    const totalCount = cart.reduce((s, i) => s + i.qty, 0);
-    const totalPrice = cart.reduce((s, i) => s + (i.price !== null ? i.price * i.qty : 0), 0);
+    const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = cart.reduce((sum, item) => sum + (item.isPOA ? 0 : item.price * item.qty), 0);
+    const hasPOA = cart.some((item) => item.isPOA);
     document.querySelectorAll(".cart-badge").forEach((b) => { b.textContent = totalCount; });
     if (!cartBody) return;
 
-    if (!cart.length) {
+    if (cart.length === 0) {
       cartBody.innerHTML = `
-        <div style="text-align:center;padding:42px 12px;">
-          <p style="font-weight:800;color:#0F172A;margin-bottom:8px;">Your cart is empty</p>
-          <p style="font-size:0.9rem;color:#64748B;margin-bottom:18px;">Add locks, DSC/Paradox alarm kits, CCTV packages, car keys, or remotes to build an order or quote.</p>
-          <a href="products.html" class="btn btn-primary btn-sm">Browse Catalogue</a>
+        <div style="text-align:center; padding:48px 16px;">
+          <p style="font-weight:800; color:var(--navy-slate); font-size:1.05rem; margin-bottom:8px;">Your cart is empty</p>
+          <p style="color:var(--gray-600); font-size:0.9rem; margin-bottom:20px;">Add digital locks, mechanical locks, car keys, remotes, or request a quote on DSC, Paradox, Provision-ISR &amp; Uniview kits.</p>
+          <a href="products.html" class="btn btn-primary btn-sm">Browse Security Products</a>
         </div>
       `;
       if (cartFooter) cartFooter.style.display = "none";
@@ -211,207 +135,317 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (checkoutMode) {
       if (cartFooter) cartFooter.style.display = "none";
-      const summaryLines = cart.map((i) => {
-        const linePrice = i.price !== null ? `${formatNZD(i.price * i.qty)}` : "POA / Quote";
-        return `- ${i.qty}x ${i.name} (${i.option}): ${linePrice}`;
-      }).join("\n");
-      const subject = encodeURIComponent("AlarmLock Website Order / Quote Request");
-      const body = encodeURIComponent(`Hi AlarmLock team,\n\nI would like to order / request a quote for:\n${summaryLines}\n\nEstimated Priced Subtotal: ${formatNZD(totalPrice)} NZD\n\nName:\nPhone:\nSuburb / Address:\nNotes:`);
+      const itemsSummary = cart.map((i) =>
+        i.isPOA
+          ? `- ${i.qty}x ${i.name} (${i.option}) [POA Quote]`
+          : `- ${i.qty}x ${i.name} (${i.option}) @ ${formatNZD(i.price)} = ${formatNZD(i.price * i.qty)}`
+      ).join("\n");
+
       cartBody.innerHTML = `
-        <button type="button" id="backToCartBtn" class="btn btn-outline btn-sm" style="margin-bottom:14px;">&larr; Back to Cart</button>
-        <h4 style="color:#0F172A;margin-bottom:8px;">Ready to Send Your Request</h4>
-        <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">Email your summary directly to AlarmLock or call us to confirm stock, installation times, and trade pricing.</p>
-        <pre style="white-space:pre-wrap;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;padding:12px;font-size:0.82rem;margin-bottom:14px;">${escapeHtml(summaryLines)}</pre>
-        <a href="mailto:${ALARMLOCK_CONFIG.email}?subject=${subject}&body=${body}" class="btn btn-primary" style="width:100%;margin-bottom:10px;">Send via Email (${ALARMLOCK_CONFIG.email})</a>
-        <a href="tel:0800420420" class="btn btn-navy" style="width:100%;margin-bottom:10px;">Call Freephone: ${ALARMLOCK_CONFIG.freephone}</a>
-        <button type="button" id="clearCartBtn" class="btn btn-outline btn-sm" style="width:100%;">Clear Cart</button>
+        <div style="margin-bottom:14px;">
+          <button type="button" id="backToCartBtn" style="background:none; border:none; color:var(--red-primary); font-weight:700; cursor:pointer;">&larr; Back to Cart Items</button>
+        </div>
+        <h4 style="font-size:1.1rem; color:var(--navy-slate); margin-bottom:6px;">Complete Order / Quote Request</h4>
+        <p style="font-size:0.85rem; color:var(--gray-600); margin-bottom:14px;">No upfront charge — our East Tamaki team confirms stock, installation slot, and GST invoice.</p>
+        <form id="drawerCheckoutForm">
+          <div class="form-group"><label>Full Name *</label><input type="text" id="chkName" class="form-control" required placeholder="Your full name" /></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" id="chkPhone" class="form-control" required placeholder="e.g. 021 123 4567" /></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="chkEmail" class="form-control" required placeholder="you@example.co.nz" /></div>
+          <div class="form-group">
+            <label>Fulfillment Method *</label>
+            <select id="chkMethod" class="form-control">
+              <option value="East Tamaki Workshop Pickup (Unit 3, 19 Ormiston Rd)">East Tamaki Workshop Pickup (By Appt)</option>
+              <option value="Auckland / NZ Courier Delivery">Auckland / NZ Courier Delivery</option>
+              <option value="Onsite Mobile Installation / Quote (Auckland)">Onsite Mobile Installation / Site Quote</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Suburb / Vehicle / Site Notes</label><textarea id="chkNotes" rows="2" class="form-control" placeholder="Suburb, door type, vehicle model, or number of zones/cameras..."></textarea></div>
+          <div style="background:var(--off-white); padding:10px 12px; border-radius:8px; border:1px solid var(--gray-200); margin-bottom:14px; font-size:0.88rem;">
+            <strong>Items (${totalCount}):</strong> <span style="color:var(--red-primary); font-weight:800;">${hasPOA && totalPrice === 0 ? "POA Quote Request" : formatNZD(totalPrice) + " NZD" + (hasPOA ? " + POA" : "")}</span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Generate Order Summary</button>
+        </form>
+        <div id="checkoutResultBox" style="margin-top:14px;"></div>
       `;
+
       document.getElementById("backToCartBtn").addEventListener("click", () => { checkoutMode = false; renderCartUI(); });
-      document.getElementById("clearCartBtn").addEventListener("click", () => { cart = []; checkoutMode = false; saveCart(); });
+      document.getElementById("drawerCheckoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cName = document.getElementById("chkName").value.trim();
+        const cPhone = document.getElementById("chkPhone").value.trim();
+        const cEmail = document.getElementById("chkEmail").value.trim();
+        const cMethod = document.getElementById("chkMethod").value;
+        const cNotes = document.getElementById("chkNotes").value.trim();
+        const orderRef = "AL-" + Math.floor(100000 + Math.random() * 900000);
+        const totalLine = hasPOA && totalPrice === 0 ? "POA (Quote Requested)" : formatNZD(totalPrice) + " NZD" + (hasPOA ? " + POA items" : "");
+        const fullOrderText = `AlarmLock NZ Request #${orderRef}\nCustomer: ${cName}\nPhone: ${cPhone}\nEmail: ${cEmail}\nMethod: ${cMethod}\nNotes: ${cNotes || "None"}\n\nItems:\n${itemsSummary}\n\nEstimated Total: ${totalLine}`;
+        const mailtoHref = `mailto:info@alarmlock.co.nz?subject=${encodeURIComponent("AlarmLock Order/Quote #" + orderRef + " - " + cName)}&body=${encodeURIComponent(fullOrderText)}`;
+        const jbNote = cart.some((i) => i.id === "dsc-neo-hs2016" || i.id === "paradox-spectra-magellan" || i.id === "provision-isr-4k" || i.id === "uniview-4mp-ip")
+          ? `<p style="margin-top:8px; font-size:0.82rem; color:#0F172A;"><strong>Alarm / CCTV items detected:</strong> You can also email Jesse at JB Electronics (<a href="mailto:jbelectronics@outlook.co.nz" style="text-decoration:underline; color:#0284C7;">jbelectronics@outlook.co.nz</a>) or call <a href="tel:0274977208" style="font-weight:800; color:#D91E2A;">027 4977 208</a>.</p>`
+          : "";
+
+        document.getElementById("checkoutResultBox").innerHTML = `
+          <div style="background:#ECFDF5; border:1px solid #10B981; color:#065F46; padding:14px; border-radius:8px; font-size:0.87rem;">
+            <strong>Request Ready! Reference #${orderRef}</strong>
+            <p style="margin:6px 0 10px;">Send via email or copy to SMS our locksmith mobile (<strong>021 946 115</strong>).</p>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <a href="${mailtoHref}" class="btn btn-primary btn-sm" style="text-align:center;">Send via Email App</a>
+              <button type="button" id="copyOrderBtn" class="btn btn-outline btn-sm">Copy Summary</button>
+            </div>
+            ${jbNote}
+          </div>
+        `;
+        document.getElementById("copyOrderBtn").addEventListener("click", () => {
+          navigator.clipboard.writeText(fullOrderText);
+          document.getElementById("copyOrderBtn").textContent = "Copied to Clipboard ✓";
+        });
+        cart = [];
+        localStorage.removeItem(CART_KEY);
+        document.querySelectorAll(".cart-badge").forEach((b) => (b.textContent = "0"));
+      });
       return;
     }
 
     if (cartFooter) cartFooter.style.display = "block";
-    if (cartTotalAmount) cartTotalAmount.textContent = formatNZD(totalPrice);
+    if (cartTotalAmount) cartTotalAmount.textContent = hasPOA && totalPrice === 0 ? "POA Quote" : formatNZD(totalPrice) + " NZD";
+    if (poaNoticeLine) poaNoticeLine.style.display = hasPOA ? "block" : "none";
+
     cartBody.innerHTML = cart.map((item) => `
       <div class="cart-item">
-        <div>
-          <strong style="font-size:0.93rem;color:#0F172A;">${escapeHtml(item.name)}</strong>
-          <div style="font-size:0.8rem;color:#64748B;">${escapeHtml(item.option)}</div>
-          <div class="cart-qty-row">
-            <button type="button" class="qty-btn" data-key="${escapeHtml(item.key)}" data-delta="-1">-</button>
-            <span style="font-weight:800;font-size:0.9rem;">${item.qty}</span>
-            <button type="button" class="qty-btn" data-key="${escapeHtml(item.key)}" data-delta="1">+</button>
+        <img src="${item.image}" alt="${escapeHtml(item.name)}" />
+        <div class="cart-item-info">
+          <div class="cart-item-title">${escapeHtml(item.name)}</div>
+          <div class="cart-item-opt">${escapeHtml(item.option)} &bull; ${item.isPOA ? "POA Quote" : formatNZD(item.price) + " each"}</div>
+          <div class="cart-item-controls">
+            <div class="qty-box">
+              <button type="button" class="qty-btn" data-action="dec" data-key="${escapeHtml(item.key)}">-</button>
+              <span class="qty-val">${item.qty}</span>
+              <button type="button" class="qty-btn" data-action="inc" data-key="${escapeHtml(item.key)}">+</button>
+            </div>
+            <button type="button" class="remove-item-btn" data-action="rem" data-key="${escapeHtml(item.key)}">Remove</button>
           </div>
-        </div>
-        <div style="text-align:right;font-weight:800;color:#D91E2A;font-size:0.92rem;">
-          ${item.price !== null ? formatNZD(item.price * item.qty) : "Quote / POA"}
         </div>
       </div>
     `).join("");
 
-    cartBody.querySelectorAll(".qty-btn").forEach((btn) => {
-      btn.addEventListener("click", () => updateQty(btn.getAttribute("data-key"), Number(btn.getAttribute("data-delta"))));
+    cartBody.querySelectorAll("[data-action]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-key");
+        const act = btn.getAttribute("data-action");
+        if (act === "inc") updateCartQty(key, 1);
+        if (act === "dec") updateCartQty(key, -1);
+        if (act === "rem") removeCartItem(key);
+      });
     });
   }
 
   renderCartUI();
 
-  // 3. Products Catalogue Rendering & Filtering
+  // Home spotlight Yale 3109 button
+  const homeSpotlightAddBtn = document.getElementById("homeSpotlightAddBtn");
+  if (homeSpotlightAddBtn) {
+    homeSpotlightAddBtn.addEventListener("click", () => addToCart("yale-3109", "Supply Only", 549.00, false));
+  }
+
+  // Products Grid, Filtering, Search & Quick View Modal
   const productsGrid = document.getElementById("productsGrid");
   const filterBtns = document.querySelectorAll(".filter-btn");
   const searchInput = document.getElementById("productSearch");
-  const noResults = document.getElementById("noProductsFound");
+  const noResultsMsg = document.getElementById("noProductsFound");
   let activeCategory = "all";
 
-  // Quick-view modal
-  if (productsGrid) {
+  if (productsGrid && typeof ALARMLOCK_PRODUCTS !== "undefined") {
+    const urlCat = new URLSearchParams(window.location.search).get("category");
+    if (urlCat) {
+      activeCategory = urlCat;
+      filterBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-filter") === urlCat));
+    }
+
     document.body.insertAdjacentHTML("beforeend", `
-      <div class="modal-wrap" id="productModal" aria-hidden="true">
-        <div class="modal-card">
-          <div class="modal-top">
-            <h3 id="modalTitle" style="font-size:1.12rem;">Product Details</h3>
-            <button class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
-          </div>
-          <div class="modal-body" id="modalBody"></div>
-        </div>
+      <div class="modal-backdrop" id="productModalBackdrop"></div>
+      <div class="product-modal" id="productModal" role="dialog" aria-modal="true">
+        <div id="productModalContent"></div>
       </div>
     `);
-    const modal = document.getElementById("productModal");
-    const closeModal = () => { modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); };
-    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    const productModal = document.getElementById("productModal");
+    const productModalBackdrop = document.getElementById("productModalBackdrop");
+    const productModalContent = document.getElementById("productModalContent");
 
-    window.openProductModal = (id) => {
-      const p = ALARMLOCK_PRODUCTS.find((x) => x.id === id);
-      if (!p) return;
-      document.getElementById("modalTitle").textContent = p.name;
-      const specItems = p.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
-      const installBlock = p.price !== null
-        ? `<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-             <button class="btn btn-primary btn-sm" id="modalAddSupply">Add Supply Only (${formatNZD(p.price)})</button>
-             ${p.installPrice > 0 ? `<button class="btn btn-navy btn-sm" id="modalAddInstall">Add Supply + Install (${formatNZD(p.price + p.installPrice)})</button>` : ""}
-           </div>`
-        : `<div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;">
-             <button class="btn btn-primary btn-sm" id="modalAddQuote">Add to Quote Cart (POA)</button>
-             <a href="contact.html?service=${encodeURIComponent(p.name)}" class="btn btn-outline btn-sm">Request Site Quote</a>
-           </div>`;
-      document.getElementById("modalBody").innerHTML = `
-        <div style="display:flex;justify-content:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:18px;margin-bottom:16px;">
-          ${getProductSvg(p.iconType)}
-        </div>
-        <span class="product-cat">${escapeHtml(p.categoryLabel)} &bull; ${escapeHtml(p.supplier)}</span>
-        <p style="margin:8px 0 12px;color:#334155;">${escapeHtml(p.shortDesc)}</p>
-        <ul class="feature-list" style="grid-template-columns:1fr;margin:10px 0;">${specItems}</ul>
-        ${installBlock}
-      `;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      const supplyBtn = document.getElementById("modalAddSupply");
-      const installBtn = document.getElementById("modalAddInstall");
-      const quoteBtn = document.getElementById("modalAddQuote");
-      if (supplyBtn) supplyBtn.addEventListener("click", () => { addToCart(p.id, "Supply Only", p.price); closeModal(); });
-      if (installBtn) installBtn.addEventListener("click", () => { addToCart(p.id, "Supply + Auckland Install", p.price + p.installPrice); closeModal(); });
-      if (quoteBtn) quoteBtn.addEventListener("click", () => { addToCart(p.id, "Quote Request (POA)", null); closeModal(); });
-    };
-  }
+    function closeProductModal() {
+      productModal.classList.remove("open");
+      productModalBackdrop.classList.remove("open");
+    }
+    productModalBackdrop.addEventListener("click", closeProductModal);
 
-  function renderProducts() {
-    if (!productsGrid || typeof ALARMLOCK_PRODUCTS === "undefined") return;
-    const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
-    const filtered = ALARMLOCK_PRODUCTS.filter((p) => {
-      const catOk = activeCategory === "all" || p.category === activeCategory;
-      const hay = `${p.name} ${p.categoryLabel} ${p.supplier} ${p.shortDesc} ${p.specs.join(" ")}`.toLowerCase();
-      return catOk && (!q || hay.includes(q));
-    });
-
-    if (noResults) noResults.style.display = filtered.length ? "none" : "block";
-    productsGrid.innerHTML = filtered.map((p) => {
-      const priceHtml = p.price !== null
-        ? `<span class="price-main">${formatNZD(p.price)}</span>
-           <span class="price-sub">${p.installPrice > 0 ? `+ ${formatNZD(p.installPrice)} install` : "Supply / coded"}</span>`
-        : `<span class="price-main">Request Quote</span>
-           <span class="price-sub">Trade-grade kit (POA)</span>`;
-      const addLabel = p.price !== null ? "Add to Cart" : "Add to Quote";
-      return `
-        <article class="card product-card">
-          <div class="product-thumb">
-            <span class="product-badge ${p.badgeStyle === "red" ? "red" : ""}">${escapeHtml(p.badge)}</span>
-            <span class="supplier-badge">${escapeHtml(p.supplier)}</span>
-            ${getProductSvg(p.iconType)}
+    function openProductModal(product) {
+      const hasInstall = !product.isPOA && product.installPrice > 0;
+      const specsList = product.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+      productModalContent.innerHTML = `
+        <div class="modal-grid">
+          <div style="background:var(--navy-deep); border-radius:12px; overflow:hidden; display:flex; align-items:center;">
+            <img src="${product.image}" alt="${escapeHtml(product.name)}" style="width:100%; height:auto;" />
           </div>
-          <div class="product-body">
-            <span class="product-cat">${escapeHtml(p.categoryLabel)}</span>
-            <h3>${escapeHtml(p.name)}</h3>
-            <p>${escapeHtml(p.shortDesc)}</p>
-            <div class="price-row">${priceHtml}</div>
-            <div class="product-actions">
-              <button type="button" class="btn btn-primary btn-sm add-cart-btn" data-id="${escapeHtml(p.id)}">${addLabel}</button>
-              <button type="button" class="btn btn-outline btn-sm quick-view-btn" data-id="${escapeHtml(p.id)}">Specs</button>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:start; gap:10px;">
+              <span class="product-tag">${escapeHtml(product.categoryLabel)}</span>
+              <button type="button" id="closeModalX" style="background:var(--gray-100); border:none; width:32px; height:32px; border-radius:8px; font-size:1.2rem; cursor:pointer;">&times;</button>
             </div>
+            <h2 style="font-size:1.42rem; color:var(--navy-slate); margin:10px 0 8px;">${escapeHtml(product.name)}</h2>
+            <p style="color:var(--gray-600); font-size:0.93rem; margin-bottom:12px;">${escapeHtml(product.shortDesc)}</p>
+            <ul class="feature-list" style="grid-template-columns:1fr; margin:12px 0 18px;">${specsList}</ul>
+            ${
+              product.isPOA
+                ? `<p style="font-size:1.15rem; font-weight:900; color:var(--blue-accent); margin-bottom:14px;">POA — Tailored Quote on Request</p>`
+                : hasInstall
+                ? `<div class="form-group">
+                    <label>Purchase Option</label>
+                    <select id="modalOptionSelect" class="form-control">
+                      <option value="Supply Only|${product.price}">Supply Only — ${formatNZD(product.price)} NZD</option>
+                      <option value="Supply + Auckland Install|${product.price + product.installPrice}">Supply + Auckland Install — ${formatNZD(product.price + product.installPrice)} NZD</option>
+                    </select>
+                   </div>`
+                : `<p style="font-size:1.35rem; font-weight:900; color:var(--navy-slate); margin-bottom:14px;">${formatNZD(product.price)} <small style="font-size:0.8rem; color:var(--gray-600);">NZD incl. GST</small></p>`
+            }
+            <button type="button" id="modalAddCartBtn" class="btn btn-primary" style="width:100%;">
+              ${product.isPOA ? "+ Add to Quote Request" : "+ Add to Order Cart"}
+            </button>
           </div>
-        </article>
+        </div>
       `;
-    }).join("");
-
-    productsGrid.querySelectorAll(".add-cart-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const p = ALARMLOCK_PRODUCTS.find((x) => x.id === btn.getAttribute("data-id"));
-        if (!p) return;
-        if (p.price !== null) addToCart(p.id, "Supply Only", p.price);
-        else addToCart(p.id, "Quote Request (POA)", null);
+      document.getElementById("closeModalX").addEventListener("click", closeProductModal);
+      document.getElementById("modalAddCartBtn").addEventListener("click", () => {
+        if (product.isPOA) {
+          addToCart(product.id, "Site Quote Request (POA)", 0, true);
+        } else if (hasInstall) {
+          const [optLabel, optPrice] = document.getElementById("modalOptionSelect").value.split("|");
+          addToCart(product.id, optLabel, Number(optPrice), false);
+        } else {
+          addToCart(product.id, "Standard Supply", product.price, false);
+        }
+        closeProductModal();
       });
-    });
-    productsGrid.querySelectorAll(".quick-view-btn").forEach((btn) => {
-      btn.addEventListener("click", () => window.openProductModal(btn.getAttribute("data-id")));
-    });
-  }
+      productModal.classList.add("open");
+      productModalBackdrop.classList.add("open");
+    }
 
-  if (filterBtns.length) {
+    function renderProductsGrid() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      const filtered = ALARMLOCK_PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const matchText = !query || p.name.toLowerCase().includes(query) || p.shortDesc.toLowerCase().includes(query) || p.categoryLabel.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+      if (noResultsMsg) noResultsMsg.style.display = filtered.length === 0 ? "block" : "none";
+
+      productsGrid.innerHTML = filtered.map((product) => {
+        const hasInstall = !product.isPOA && product.installPrice > 0;
+        return `
+          <article class="shop-card">
+            <div class="shop-img-wrap" data-qv="${product.id}">
+              <span class="shop-badge">${escapeHtml(product.badge)}</span>
+              <img src="${product.image}" alt="${escapeHtml(product.name)}" loading="lazy" />
+              <span class="quick-view-pill">Quick View &amp; Specs</span>
+            </div>
+            <div class="shop-body">
+              <div class="shop-cat">${escapeHtml(product.categoryLabel)}</div>
+              <h3 class="shop-title" data-qv="${product.id}">${escapeHtml(product.name)}</h3>
+              <p class="shop-desc">${escapeHtml(product.shortDesc)}</p>
+              ${
+                hasInstall
+                  ? `<div class="shop-option-row">
+                       <select class="shop-option-select" id="opt-${product.id}" aria-label="Purchase option">
+                         <option value="Supply Only|${product.price}">Supply Only — ${formatNZD(product.price)}</option>
+                         <option value="Supply + Auckland Install|${product.price + product.installPrice}">Supply + Install — ${formatNZD(product.price + product.installPrice)}</option>
+                       </select>
+                     </div>`
+                  : ""
+              }
+              <div class="shop-footer">
+                <div class="shop-price ${product.isPOA ? "poa" : ""}" id="price-display-${product.id}">
+                  ${product.isPOA ? "POA Quote<small>Site tailored pricing</small>" : formatNZD(product.price) + "<small>NZD incl. GST</small>"}
+                </div>
+                <button type="button" class="btn ${product.isPOA ? "btn-navy" : "btn-primary"} btn-sm add-cart-trigger" data-id="${product.id}">
+                  ${product.isPOA ? "Request Quote" : "+ Add to Cart"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      filtered.forEach((product) => {
+        if (!product.isPOA && product.installPrice > 0) {
+          const sel = document.getElementById("opt-" + product.id);
+          const priceDisp = document.getElementById("price-display-" + product.id);
+          if (sel && priceDisp) {
+            sel.addEventListener("change", () => {
+              const [, newPrice] = sel.value.split("|");
+              priceDisp.innerHTML = `${formatNZD(newPrice)}<small>NZD incl. GST</small>`;
+            });
+          }
+        }
+      });
+
+      productsGrid.querySelectorAll("[data-qv]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const prod = ALARMLOCK_PRODUCTS.find((p) => p.id === el.getAttribute("data-qv"));
+          if (prod) openProductModal(prod);
+        });
+      });
+
+      productsGrid.querySelectorAll(".add-cart-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const prod = ALARMLOCK_PRODUCTS.find((p) => p.id === id);
+          if (!prod) return;
+          if (prod.isPOA) {
+            addToCart(id, "Site Quote Request (POA)", 0, true);
+          } else {
+            const sel = document.getElementById("opt-" + id);
+            if (sel) {
+              const [optLabel, optPrice] = sel.value.split("|");
+              addToCart(id, optLabel, Number(optPrice), false);
+            } else {
+              addToCart(id, "Standard Supply", prod.price, false);
+            }
+          }
+        });
+      });
+    }
+
+    renderProductsGrid();
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         filterBtns.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         activeCategory = btn.getAttribute("data-filter");
-        renderProducts();
+        renderProductsGrid();
       });
     });
-  }
-  if (searchInput) searchInput.addEventListener("input", renderProducts);
-  renderProducts();
-
-  // Check URL ?cat= filter
-  const urlParams = new URLSearchParams(window.location.search);
-  const catParam = urlParams.get("cat");
-  if (catParam && filterBtns.length) {
-    const match = Array.from(filterBtns).find((b) => b.getAttribute("data-filter") === catParam);
-    if (match) match.click();
+    if (searchInput) searchInput.addEventListener("input", renderProductsGrid);
   }
 
-  // 4. About Page Security Checklist
-  const checks = document.querySelectorAll(".sec-check");
-  const scoreEl = document.getElementById("securityScore");
-  const progressFill = document.getElementById("securityProgress");
-  if (checks.length && scoreEl) {
+  // About Security Checklist Score
+  const checklistBoxes = document.querySelectorAll(".sec-check");
+  const scoreDisplay = document.getElementById("securityScore");
+  if (checklistBoxes.length && scoreDisplay) {
     const updateScore = () => {
-      const done = document.querySelectorAll(".sec-check:checked").length;
-      const pct = Math.round((done / checks.length) * 100);
-      scoreEl.textContent = `${done} of ${checks.length} Completed (${pct}%)`;
-      if (progressFill) progressFill.style.width = `${pct}%`;
+      const checked = document.querySelectorAll(".sec-check:checked").length;
+      scoreDisplay.textContent = `${checked} of ${checklistBoxes.length} Completed`;
     };
-    checks.forEach((cb) => cb.addEventListener("change", updateScore));
+    checklistBoxes.forEach((cb) => cb.addEventListener("change", updateScore));
     updateScore();
   }
 
-  // 5. Contact Form Pre-fill & Static Handler
-  const serviceParam = urlParams.get("service");
+  // Contact URL Prefill
+  const serviceParam = new URLSearchParams(window.location.search).get("service");
   const serviceSelect = document.getElementById("serviceSelect");
   const messageField = document.getElementById("message");
   if (serviceParam && messageField) {
     messageField.value = `Hi AlarmLock team, I would like a quote or booking regarding: ${serviceParam}.`;
     if (serviceSelect) {
       for (const opt of serviceSelect.options) {
-        if (serviceParam.toLowerCase().includes(opt.value.toLowerCase())) {
+        if (serviceParam.toLowerCase().includes(opt.value.toLowerCase().split(" ")[0])) {
           serviceSelect.value = opt.value;
           break;
         }
@@ -419,6 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Booking Form Submit Handler
   const bookingForm = document.getElementById("bookingForm");
   const formSuccess = document.getElementById("formSuccess");
   if (bookingForm && formSuccess) {
@@ -426,16 +461,15 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const name = document.getElementById("fullName").value.trim();
       const phone = document.getElementById("phone").value.trim();
-      const suburb = document.getElementById("suburb")?.value.trim() || "";
+      const email = (document.getElementById("email")?.value || "").trim();
       const service = document.getElementById("serviceSelect").value;
       const msg = document.getElementById("message").value.trim();
-
-      const subject = encodeURIComponent(`AlarmLock Website Enquiry: ${service} - ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nSuburb: ${suburb}\nService: ${service}\n\nDetails:\n${msg}`);
       formSuccess.style.display = "block";
-      formSuccess.innerHTML = `Thanks, <strong>${escapeHtml(name)}</strong>! Your enquiry for <strong>${escapeHtml(service)}</strong> is ready.<br>
-        <a href="mailto:${ALARMLOCK_CONFIG.email}?subject=${subject}&body=${body}" style="font-weight:800;text-decoration:underline;color:#14532D;">Click here to send via your email app</a>,
-        or call immediately on <a href="tel:0800420420" style="font-weight:800;text-decoration:underline;color:#14532D;">0800 420 420</a> / <a href="tel:021946115" style="font-weight:800;text-decoration:underline;color:#14532D;">021 946 115</a>.`;
+      formSuccess.innerHTML = `Thank you, <strong>${escapeHtml(name)}</strong>! Your request for <strong>${escapeHtml(service)}</strong> is ready. For urgent assistance call <a href="tel:0800420420" style="text-decoration:underline; font-weight:800;">0800 420 420</a> or <a href="tel:021946115" style="text-decoration:underline; font-weight:800;">021 946 115</a>.`;
+      const subject = encodeURIComponent(`AlarmLock Website Enquiry: ${service} - ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nEmail: ${email || "Not provided"}\nService: ${service}\n\nDetails:\n${msg}`);
+      const mailtoLink = document.getElementById("mailtoFallback");
+      if (mailtoLink) mailtoLink.href = `mailto:info@alarmlock.co.nz?subject=${subject}&body=${body}`;
     });
   }
 });
